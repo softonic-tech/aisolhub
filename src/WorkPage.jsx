@@ -35,7 +35,7 @@ function WorkCard({ project }) {
           </span>
         </div>
         <div className="work-shot">
-          <img src={project.imageUrl} alt={`${project.title} — client business. aisolhub built the automations, not the website.`} />
+          <img src={project.imageUrl} alt={`${project.title}, a client business. aisolhub built the automations, not the website.`} />
           <span className="work-shot-note">Their business · our automations</span>
         </div>
       </div>

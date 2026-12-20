@@ -130,7 +130,7 @@ export const homeJsonLd = {
       "@type": "WebPage",
       "@id": `${SITE_URL}/#webpage`,
       url: `${SITE_URL}/`,
-      name: "AI Solution Hub (aisolhub) — AI Agents, Automation & Fixes",
+      name: "AI Solution Hub (aisolhub) builds AI agents, fixes automations",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#business` },
       description:
@@ -170,7 +170,7 @@ export const workJsonLd = {
       "@type": "CollectionPage",
       "@id": `${SITE_URL}/work#webpage`,
       url: `${SITE_URL}/work`,
-      name: "Work — AI Agent & Automation Builds | AI Solution Hub",
+      name: "Automations AI Solution Hub (aisolhub) built for clients",
       description:
         "Client automations and automation fixes we shipped: AI agents, n8n, CRM and WhatsApp for prmptree, PeptideX, Astor Legal, Terzo, SimplyFlow and more.",
       isPartOf: { "@id": `${SITE_URL}/#website` },

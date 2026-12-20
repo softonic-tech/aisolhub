@@ -21,7 +21,7 @@ export function SiteNav({ variant = "home" }) {
       <a className="brand-logo" href={home ? "#home" : "/"} aria-label="AI Solution Hub (aisolhub)">
         <BrandMark />
         <span className="brand-word">aisolhub</span>
-        <span className="sr-only"> — AI Solution Hub</span>
+        <span className="sr-only">, AI Solution Hub</span>
       </a>
       <div data-m-nav="1" style={s("display: flex; gap: 28px; align-items: center; font-size: 15px;")}>
         <a className="hvr-1" href={link("#services")} style={s("color: #b6bac1;")}>Services</a>
@@ -49,7 +49,7 @@ export function SiteFooter() {
         <a className="brand-logo brand-logo-sm" href="/" aria-label="AI Solution Hub (aisolhub) home">
           <BrandMark size={28} />
           <span className="brand-word">aisolhub</span>
-          <span className="sr-only"> — AI Solution Hub</span>
+          <span className="sr-only">, AI Solution Hub</span>
         </a>
         <nav className="site-foot-nav" aria-label="Footer">
           <Link to="/">Home</Link>

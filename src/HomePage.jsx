@@ -173,13 +173,13 @@ export default function HomePage() {
     <div data-m-htext="1" style={s("display: flex; flex-direction: column; gap: 26px;")}>
       <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; letter-spacing: 0.12em; text-transform: uppercase;")}>Automation studio for busy business owners</div>
       <h1 data-m-h1="1" style={s("margin: 0; font-size: 56px; line-height: 1.06; letter-spacing: -0.03em; color: #f5f6f7; font-weight: 700; text-wrap: balance; perspective: 600px;")}>Automate the {rotatingWordEl}<br /><span style={s("color: #7ea7d8;")}>Grow the business.</span></h1>
-      <p style={s("margin: 0; font-size: 19px; line-height: 1.6; color: #9ba1a9; max-width: 52ch;")}>You did not start a business to sit in messages, spreadsheets and leads. We build AI agents, n8n workflows, CRM sync and WhatsApp systems for teams in the US, UK and Europe.</p>
+      <p style={s("margin: 0; font-size: 19px; line-height: 1.6; color: #9ba1a9; max-width: 52ch;")}>You did not start a business to sit in messages, spreadsheets and leads. We build AI agents, n8n workflows, CRM sync and WhatsApp systems for teams in the US, UK, Europe, Australia, Saudi Arabia and the UAE.</p>
       <div data-m-cta="1" style={s("display: flex; gap: 14px; align-items: center;")}>
         <a className="hvr-3" href={waLink} target="_blank" rel="noopener noreferrer" style={s("background: #2e5e9e; color: #ffffff; padding: 15px 28px; border-radius: 10px; font-weight: 700; font-size: 16px; box-shadow: 0 4px 14px rgba(46,94,158,.4);")}>Chat on WhatsApp →</a>
         <a className="hvr-4" href="#services" style={s("color: #dcdee2; padding: 15px 24px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); font-weight: 600; font-size: 16px;")}>Explore services</a>
       </div>
       <div data-m-taglines="1" style={s("display: flex; gap: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7d838c;")}>
-        <span>US UK Europe</span><span>Done for you setup</span><span>Support in plain English</span>
+        <span>US UK Europe AU Saudi UAE</span><span>Done for you setup</span><span>Support in plain English</span>
       </div>
     </div>
     <FlowCanvas />
@@ -200,7 +200,7 @@ export default function HomePage() {
   <div data-m-shead="1" style={s("display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;")}>
     <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>What we do</div>
     <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>What we automate</h2>
-    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; max-width: 60ch; line-height: 1.6;")}>Lead capture, CRM sync, AI receptionists, WhatsApp replies, n8n workflows, social posting and daily admin. Built for businesses in the US, UK and Europe.</p>
+    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; max-width: 60ch; line-height: 1.6;")}>Lead capture, CRM sync, AI receptionists, WhatsApp replies, n8n workflows, social posting and daily admin. Built for businesses in the US, UK, Europe, Australia, Saudi Arabia and the UAE.</p>
   </div>
   <div className="svc-stack">
   <figure className="svc-banner">

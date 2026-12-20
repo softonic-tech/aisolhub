@@ -1,6 +1,6 @@
-# aisolhub
+# AI Solution Hub (aisolhub)
 
-> Automation studio. We ship AI agents, n8n workflows, CRM sync and WhatsApp systems for businesses in the US, UK and Europe. We do not build websites.
+> Automation studio. We ship, troubleshoot and fix AI agents, bots, n8n workflows, CRM sync and WhatsApp systems for businesses in the US, UK, Europe, Australia, Saudi Arabia and the UAE (including Dubai). We do not build websites.
 
 ## Site
 - Home: https://aisolhub.com/
@@ -13,4 +13,4 @@
 - CV: https://aisolhub.com/cv.pdf
 
 ## What we do
-Lead generation, social posting, AI customer replies, AI phone receptionist, CRM follow-ups, daily admin automation, and n8n / Make / Zapier workflows trained on the client's own data.
+Lead generation, social posting, AI customer replies, AI phone receptionist, CRM follow-ups, daily admin automation, and n8n / Make / Zapier workflows trained on the client's own data. We also diagnose and fix broken bots, AI agents, automations and app/CRM integration bugs.

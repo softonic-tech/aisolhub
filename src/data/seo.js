@@ -33,8 +33,16 @@ export const FAQS = [
     a: "Yes. We keep leads, stock and reports accurate in your CRM and spreadsheets, then run automations on top of that data.",
   },
   {
-    q: "Do you work with businesses in the US, UK and Europe?",
-    a: "Yes. We work in English across the US, UK and Europe. WhatsApp or email for the free audit.",
+    q: "Do you fix broken bots, AI agents or automations?",
+    a: "Yes. If an existing n8n, Zapier, Make, bot or AI agent setup is broken, slow or giving bad replies, we diagnose the workflow, fix the bug and test it on your real data before handing it back.",
+  },
+  {
+    q: "Can you fix integration errors between my apps and CRM?",
+    a: "Yes. We troubleshoot failing API connections, sync errors and workflow bugs between your CRM, WhatsApp, forms and other apps, then keep them monitored so they stay fixed.",
+  },
+  {
+    q: "Do you work with businesses in Australia, Saudi Arabia and the UAE?",
+    a: "Yes. Alongside the US, UK and Europe, we work with businesses in Australia, Saudi Arabia and the UAE, including Dubai. WhatsApp or email for the free audit.",
   },
   {
     q: "Is my business data safe?",
@@ -45,7 +53,8 @@ export const FAQS = [
 const business = {
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#business`,
-  name: "aisolhub",
+  name: "AI Solution Hub (aisolhub)",
+  alternateName: "aisolhub",
   url: SITE_URL + "/",
   image: OG_IMAGE,
   logo: {
@@ -55,13 +64,17 @@ const business = {
     height: 512,
   },
   description:
-    "aisolhub builds AI agents, n8n workflows, CRM sync and WhatsApp systems for businesses in the US, UK and Europe.",
+    "AI Solution Hub (aisolhub) builds and fixes AI agents, bots, n8n workflows, CRM sync and WhatsApp systems for businesses in the US, UK, Europe, Australia, Saudi Arabia and the UAE.",
   telephone: "+923126413792",
   priceRange: "$$",
   areaServed: [
     { "@type": "Country", name: "United States" },
     { "@type": "Country", name: "United Kingdom" },
     { "@type": "AdministrativeArea", name: "European Union" },
+    { "@type": "Country", name: "Australia" },
+    { "@type": "Country", name: "Saudi Arabia" },
+    { "@type": "Country", name: "United Arab Emirates" },
+    { "@type": "City", name: "Dubai" },
   ],
   availableLanguage: ["English"],
   serviceType: [
@@ -73,6 +86,8 @@ const business = {
     "AI customer support",
     "CRM data sync",
     "n8n automation",
+    "Automation and bot troubleshooting",
+    "Workflow and integration bug fixes",
   ],
   sameAs: ["https://www.linkedin.com/in/aisolhub", `${SITE_URL}/cv.pdf`],
   contactPoint: {
@@ -81,7 +96,7 @@ const business = {
     telephone: "+923126413792",
     url: "https://wa.me/923126413792",
     availableLanguage: ["English"],
-    areaServed: ["US", "GB", "EU"],
+    areaServed: ["US", "GB", "EU", "AU", "SA", "AE"],
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
@@ -93,6 +108,7 @@ const business = {
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI phone receptionist" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "CRM and follow up automation" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "n8n and Make workflows" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Automation and bot bug fixes" } },
     ],
   },
 };
@@ -103,7 +119,8 @@ export const homeJsonLd = {
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      name: "aisolhub",
+      name: "AI Solution Hub (aisolhub)",
+      alternateName: "aisolhub",
       url: `${SITE_URL}/`,
       inLanguage: "en",
       description: business.description,
@@ -113,13 +130,13 @@ export const homeJsonLd = {
       "@type": "WebPage",
       "@id": `${SITE_URL}/#webpage`,
       url: `${SITE_URL}/`,
-      name: "aisolhub — AI agents, n8n workflows and CRM automation",
+      name: "AI Solution Hub (aisolhub) — AI Agents, Automation & Fixes",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#business` },
       description:
-        "Custom AI agents, n8n workflows, CRM sync and WhatsApp systems for businesses in the US, UK and Europe. Free 20-minute audit.",
+        "AI Solution Hub (aisolhub) builds and fixes AI agents, bots and automations across the US, UK, Europe, Australia, Saudi Arabia and UAE. Free 20-minute audit.",
       inLanguage: "en",
-      dateModified: "2026-09-15",
+      dateModified: "2026-12-20",
       primaryImageOfPage: {
         "@type": "ImageObject",
         url: OG_IMAGE,
@@ -153,13 +170,13 @@ export const workJsonLd = {
       "@type": "CollectionPage",
       "@id": `${SITE_URL}/work#webpage`,
       url: `${SITE_URL}/work`,
-      name: "Work — AI, n8n and CRM automations | aisolhub",
+      name: "Work — AI Agent & Automation Builds | AI Solution Hub",
       description:
-        "Client automations we shipped: AI agents, n8n, CRM and WhatsApp for prmptree, PeptideX, Astor Legal, Terzo, SimplyFlow and more.",
+        "Client automations and automation fixes we shipped: AI agents, n8n, CRM and WhatsApp for prmptree, PeptideX, Astor Legal, Terzo, SimplyFlow and more.",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#business` },
       inLanguage: "en",
-      dateModified: "2026-09-15",
+      dateModified: "2026-12-20",
       breadcrumb: { "@id": `${SITE_URL}/work#breadcrumb` },
     },
     {
@@ -172,7 +189,7 @@ export const workJsonLd = {
     },
     {
       "@type": "ItemList",
-      name: "aisolhub automations",
+      name: "AI Solution Hub (aisolhub) automations",
       numberOfItems: projectsData.length,
       itemListElement: projectsData.map((project, i) => ({
         "@type": "ListItem",

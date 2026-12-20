@@ -1850,7 +1850,8 @@
   justify-content: center;
   flex-shrink: 0;
 }
-.wap-sr {
+.wap-sr,
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;

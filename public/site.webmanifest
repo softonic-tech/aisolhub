@@ -1,7 +1,7 @@
 {
-  "name": "aisolhub",
+  "name": "AI Solution Hub (aisolhub)",
   "short_name": "aisolhub",
-  "description": "AI agents, n8n workflows, CRM sync and WhatsApp systems for businesses in the US, UK and Europe.",
+  "description": "AI agents, bots, n8n workflows, CRM sync and WhatsApp systems — built and fixed — for businesses in the US, UK and Europe.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

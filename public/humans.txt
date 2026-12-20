@@ -1,12 +1,12 @@
 /* TEAM */
-Studio: aisolhub
+Studio: AI Solution Hub (aisolhub)
 Contact: https://wa.me/923126413792
 LinkedIn: https://www.linkedin.com/in/aisolhub
 CV: https://aisolhub.com/cv.pdf
-Location: US / UK / Europe
+Location: US / UK / Europe / Australia / Saudi Arabia / UAE (Dubai)
 
 /* SITE */
 Standards: HTML5, CSS, React
 Language: English
 Doctype: HTML5
-Last update: 2026-09-15
+Last update: 2026-12-20

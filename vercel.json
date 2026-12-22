@@ -3,20 +3,50 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/work", "destination": "/index.html" },
-    { "source": "/services/ai-agents-bots-chatbots", "destination": "/index.html" },
-    { "source": "/services/ai-software-websites-apps", "destination": "/index.html" },
-    { "source": "/services/crm-ghl-fixes", "destination": "/index.html" },
-    { "source": "/services/hosting-server-fixes", "destination": "/index.html" },
-    { "source": "/services/peptides-website-builder", "destination": "/index.html" }
+    { "source": "/ar", "destination": "/ar.html" },
+    { "source": "/es", "destination": "/es.html" },
+    { "source": "/fr", "destination": "/fr.html" },
+    { "source": "/de", "destination": "/de.html" },
+    { "source": "/sv", "destination": "/sv.html" },
+    { "source": "/work", "destination": "/work.html" },
+    { "source": "/services", "destination": "/services.html" },
+    { "source": "/services/ai-agents-bots-chatbots", "destination": "/services/ai-agents-bots-chatbots.html" },
+    { "source": "/services/ai-software-websites-apps", "destination": "/services/ai-software-websites-apps.html" },
+    { "source": "/services/crm-ghl-fixes", "destination": "/services/crm-ghl-fixes.html" },
+    { "source": "/services/hosting-server-fixes", "destination": "/services/hosting-server-fixes.html" },
+    { "source": "/services/peptides-website-builder", "destination": "/services/peptides-website-builder.html" },
+    { "source": "/services/whatsapp-ai-chatbot", "destination": "/services/whatsapp-ai-chatbot.html" },
+    { "source": "/services/ai-voice-receptionist", "destination": "/services/ai-voice-receptionist.html" },
+    { "source": "/services/n8n-make-zapier-automation", "destination": "/services/n8n-make-zapier-automation.html" },
+    { "source": "/locations/united-states", "destination": "/locations/united-states.html" },
+    { "source": "/locations/united-kingdom", "destination": "/locations/united-kingdom.html" },
+    { "source": "/locations/europe", "destination": "/locations/europe.html" },
+    { "source": "/locations/australia", "destination": "/locations/australia.html" },
+    { "source": "/locations/saudi-arabia", "destination": "/locations/saudi-arabia.html" },
+    { "source": "/locations/uae-dubai", "destination": "/locations/uae-dubai.html" }
   ],
   "redirects": [
+    { "source": "/ar/", "destination": "/ar", "permanent": true },
+    { "source": "/es/", "destination": "/es", "permanent": true },
+    { "source": "/fr/", "destination": "/fr", "permanent": true },
+    { "source": "/de/", "destination": "/de", "permanent": true },
+    { "source": "/sv/", "destination": "/sv", "permanent": true },
     { "source": "/work/", "destination": "/work", "permanent": true },
+    { "source": "/services/", "destination": "/services", "permanent": true },
     { "source": "/services/ai-agents-bots-chatbots/", "destination": "/services/ai-agents-bots-chatbots", "permanent": true },
     { "source": "/services/ai-software-websites-apps/", "destination": "/services/ai-software-websites-apps", "permanent": true },
     { "source": "/services/crm-ghl-fixes/", "destination": "/services/crm-ghl-fixes", "permanent": true },
     { "source": "/services/hosting-server-fixes/", "destination": "/services/hosting-server-fixes", "permanent": true },
     { "source": "/services/peptides-website-builder/", "destination": "/services/peptides-website-builder", "permanent": true },
+    { "source": "/services/whatsapp-ai-chatbot/", "destination": "/services/whatsapp-ai-chatbot", "permanent": true },
+    { "source": "/services/ai-voice-receptionist/", "destination": "/services/ai-voice-receptionist", "permanent": true },
+    { "source": "/services/n8n-make-zapier-automation/", "destination": "/services/n8n-make-zapier-automation", "permanent": true },
+    { "source": "/locations/united-states/", "destination": "/locations/united-states", "permanent": true },
+    { "source": "/locations/united-kingdom/", "destination": "/locations/united-kingdom", "permanent": true },
+    { "source": "/locations/europe/", "destination": "/locations/europe", "permanent": true },
+    { "source": "/locations/australia/", "destination": "/locations/australia", "permanent": true },
+    { "source": "/locations/saudi-arabia/", "destination": "/locations/saudi-arabia", "permanent": true },
+    { "source": "/locations/uae-dubai/", "destination": "/locations/uae-dubai", "permanent": true },
     { "source": "/softonic-site-standalone.html", "destination": "/", "permanent": true },
     { "source": "/portfolio", "destination": "/work", "permanent": true },
     { "source": "/portfolio/", "destination": "/work", "permanent": true },
@@ -50,13 +80,31 @@
       ]
     },
     {
+      "source": "/(ar|es|fr|de|sv)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" }
+      ]
+    },
+    {
       "source": "/work",
       "headers": [
         { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" }
       ]
     },
     {
+      "source": "/services",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" }
+      ]
+    },
+    {
       "source": "/services/:slug",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" }
+      ]
+    },
+    {
+      "source": "/locations/:slug",
       "headers": [
         { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" }
       ]

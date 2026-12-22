@@ -292,10 +292,11 @@ function srLine(msg) {
   return `${msg.from}: ${msg.text}`;
 }
 
-export default function WhatsAppAgentPreview() {
+export default function WhatsAppAgentPreview({ copy }) {
   const threadRef = useRef(null);
   const [visibleCount, setVisibleCount] = useState(1);
   const [typing, setTyping] = useState(false);
+  const steps = copy?.steps || STEPS;
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -354,28 +355,30 @@ export default function WhatsAppAgentPreview() {
   return (
     <div className="wap-frame">
       <div className="wap-copy">
-        <p className="wap-kicker">What the customer sees</p>
+        <p className="wap-kicker">{copy?.kicker || "What the customer sees"}</p>
         <h2 data-m-h2="1">
-          The WhatsApp agent, as it
+          {copy?.headingLine1 || "The WhatsApp agent, as it"}
           <br />
-          appears.
+          {copy?.headingLine2 || "appears."}
         </h2>
         <p className="wap-lead">
-          No new app. They write as usual. The agent takes the job, files the photo, books the slot, and writes the CRM. Photos, calendar, Salesforce — nobody on your team typing.
+          {copy?.lead ||
+            "No new app. They write as usual. The agent takes the job, files the photo, books the slot, and writes the CRM. Photos, calendar, Salesforce — nobody on your team typing."}
         </p>
         <ol className="wap-steps">
-          {STEPS.map((step, i) => (
+          {steps.map((step, i) => (
             <li key={step}>
               <span>{i + 1}</span>
               {step}
             </li>
           ))}
         </ol>
-        <p className="wap-note">The conversation plays itself and then repeats.</p>
+        <p className="wap-note">{copy?.note || "The conversation plays itself and then repeats."}</p>
       </div>
 
       <div
         className="wap-phone"
+        dir="ltr"
         role="img"
         aria-label="WhatsApp conversation with aisolhub. The customer needs a crew at the NorthStar yard on Thursday and site photos on the Apex Realty record. The agent offers Thursday 15:30 or Friday 09:00. The customer picks Thursday and sends a site photo. The agent locks the visit in Salesforce and sends a calendar invite."
       >

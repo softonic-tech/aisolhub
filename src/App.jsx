@@ -1,8 +1,11 @@
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { MobileDock } from "./chrome.jsx";
 import HomePage from "./HomePage.jsx";
+import ServicesPage from "./ServicesPage.jsx";
 import WorkPage from "./WorkPage.jsx";
 import SolutionPage from "./SolutionPage.jsx";
+import LocationPage from "./LocationPage.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 
 function ScrollManager() {
@@ -35,11 +38,19 @@ export default function App() {
       </a>
       <ScrollManager />
       <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/work" element={<WorkPage />} />
+        <Route path="/" element={<HomePage localeCode="en" />} />
+        <Route path="/ar" element={<HomePage localeCode="ar" />} />
+        <Route path="/es" element={<HomePage localeCode="es" />} />
+        <Route path="/fr" element={<HomePage localeCode="fr" />} />
+        <Route path="/de" element={<HomePage localeCode="de" />} />
+        <Route path="/sv" element={<HomePage localeCode="sv" />} />
+        <Route path="/services" element={<ServicesPage />} />
         <Route path="/services/:slug" element={<SolutionPage />} />
+        <Route path="/locations/:slug" element={<LocationPage />} />
+        <Route path="/work" element={<WorkPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <MobileDock />
     </BrowserRouter>
   );
 }

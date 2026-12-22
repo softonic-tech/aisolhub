@@ -45,10 +45,12 @@ export default function SolutionPage() {
       />
 
       <header className="sol-top">
-        <SiteNav variant="work" />
+        <SiteNav variant="services" />
         <div className="sol-hero">
           <nav className="sol-crumbs" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
+            <span aria-hidden="true">/</span>
+            <Link to="/services">Services</Link>
             <span aria-hidden="true">/</span>
             <span>{solution.shortTitle}</span>
           </nav>
@@ -62,7 +64,7 @@ export default function SolutionPage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Book Free 20-Min Audit on WhatsApp
+              Book Free 20 Minute Audit on WhatsApp
             </a>
             <Link className="hvr-4 sol-btn-ghost" to="/work">
               View {projectsData.length} Client Builds
@@ -71,9 +73,9 @@ export default function SolutionPage() {
           <div className="sol-region-bar" aria-label="Countries served">
             <span className="sol-region-label">Serving:</span>
             {TARGET_REGIONS.map((r) => (
-              <span key={r.code} className="sol-region-pill">
+              <Link key={r.code} to={r.path} className="sol-region-pill">
                 {r.name}
-              </span>
+              </Link>
             ))}
           </div>
         </div>
@@ -107,15 +109,17 @@ export default function SolutionPage() {
           </div>
           <div className="sol-panel sol-panel-dark">
             <p className="sol-sec-kicker">Global delivery</p>
-            <h2>Built for US, UK, EU, AU, Saudi &amp; UAE teams</h2>
+            <h2>Built for US, UK, EU, AU, Saudi and UAE teams</h2>
             <p className="sol-panel-copy">
-              We work directly over WhatsApp, Slack and quick screen-share calls with founders, agencies and ops managers across six core markets — fixed scope, clean documentation and full source ownership.
+              We work directly over WhatsApp, Slack and quick screen share calls with founders, agencies and ops managers across six core markets with fixed scope, clear documentation and full source ownership.
             </p>
             <ul className="sol-geo-list">
               {TARGET_REGIONS.map((r) => (
                 <li key={r.code}>
-                  <strong>{r.name}</strong>
-                  <span>{r.hubs}</span>
+                  <Link to={r.path}>
+                    <strong>{r.name}</strong>
+                    <span>{r.hubs}</span>
+                  </Link>
                 </li>
               ))}
             </ul>

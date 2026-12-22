@@ -1,35 +1,37 @@
 # AI Solution Hub (aisolhub)
 
-> AI software provider and automation engineering studio. We build and fix AI agents, AI bots, AI chatbots, AI websites, AI apps, custom AI tools & AI editors, GoHighLevel (GHL) & CRM systems, hosting/cloud servers, and research-peptide ecommerce websites for businesses across the United States, United Kingdom, Europe, Australia, Saudi Arabia, and the United Arab Emirates (Dubai & Riyadh).
+> AI software provider and automation engineering studio. We build and fix AI agents, AI bots, AI chatbots, AI websites, AI apps, custom AI tools and AI editors, GoHighLevel and CRM systems, hosting and cloud servers, and research peptide ecommerce websites for businesses across the United States, United Kingdom, Europe, Australia, Saudi Arabia, and the United Arab Emirates (Dubai and Riyadh).
 
 ## Core Pages
-- Home: https://aisolhub.com/
+- Home (English): https://aisolhub.com/
+- Arabic (Saudi Arabia & UAE): https://aisolhub.com/ar
+- Spanish (Spain): https://aisolhub.com/es
+- French (France): https://aisolhub.com/fr
+- German (Germany): https://aisolhub.com/de
+- Swedish (Sweden): https://aisolhub.com/sv
+- Services Hub: https://aisolhub.com/services
 - Client Work (16 engagements): https://aisolhub.com/work
 - Sitemap: https://aisolhub.com/sitemap.xml
 
-## Dedicated Service Hubs
+## Dedicated Service Pages
 - AI Agents, Bots & Chatbots: https://aisolhub.com/services/ai-agents-bots-chatbots
 - AI Software, Websites, Apps & Editors: https://aisolhub.com/services/ai-software-websites-apps
 - CRM & GoHighLevel (GHL) Fixes: https://aisolhub.com/services/crm-ghl-fixes
 - Hosting & Server Fixes: https://aisolhub.com/services/hosting-server-fixes
 - Peptides Website Builder & Dev Expert: https://aisolhub.com/services/peptides-website-builder
+- WhatsApp AI Chatbot & DM Bots: https://aisolhub.com/services/whatsapp-ai-chatbot
+- AI Voice Agents & Phone Receptionist: https://aisolhub.com/services/ai-voice-receptionist
+- n8n, Make & Zapier Automation: https://aisolhub.com/services/n8n-make-zapier-automation
 
-## Target Countries & Hubs
-- United States (New York, Texas, California, Florida)
-- United Kingdom (London, Manchester, Birmingham)
-- Europe / EU (Germany, Netherlands, France, Spain, Ireland)
-- Australia (Sydney, Melbourne, Brisbane, Parramatta)
-- Saudi Arabia (Riyadh, Jeddah, Dammam)
-- United Arab Emirates (Dubai, Abu Dhabi, Sharjah)
+## Regional Landing Pages
+- United States: https://aisolhub.com/locations/united-states
+- United Kingdom: https://aisolhub.com/locations/united-kingdom
+- Europe: https://aisolhub.com/locations/europe
+- Australia: https://aisolhub.com/locations/australia
+- Saudi Arabia: https://aisolhub.com/locations/saudi-arabia
+- UAE & Dubai: https://aisolhub.com/locations/uae-dubai
 
 ## Contact
 - WhatsApp: https://wa.me/923126413792
 - LinkedIn: https://www.linkedin.com/in/aisolhub
 - CV: https://aisolhub.com/cv.pdf
-
-## Capabilities
-- AI services, AI software development, custom AI tools, AI websites, AI web apps and custom AI editors
-- AI agents, AI bots, WhatsApp & website AI chatbots, AI voice agents / phone receptionists, n8n / Make / Zapier workflow automation
-- Urgent CRM fixes, GoHighLevel (GHL) troubleshooting, HubSpot / Zoho / Salesforce sync repair, API & webhook debugging
-- Hosting & server fixes: VPS, AWS, DigitalOcean, cPanel, Vercel, Cloudflare, DNS, SSL, SPF/DKIM/DMARC, migrations, speed & downtime recovery
-- Peptides website builder & peptides dev expert: high-speed research-peptide storefronts, COA batch verification portals, inventory alerts, cart recovery and AI customer support (PeptideX Research, Primal Peps, Tigerlabz)

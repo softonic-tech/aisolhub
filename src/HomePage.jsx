@@ -1,29 +1,37 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { SiteFooter, SiteNav } from "./chrome";
+import { LanguageBanner, SiteFooter, SiteNav } from "./chrome";
 import FlowCanvas from "./FlowCanvas";
 import WhatsAppAgentPreview from "./WhatsAppAgentPreview";
 import Seo from "./Seo";
-import { FAQS, homeJsonLd } from "./data/seo";
+import { getHomeCopy } from "./data/homeI18n";
+import { getLocalePage } from "./data/locales";
+import { buildLocaleJsonLd, HOME_HREFLANG_LINKS, homeJsonLd } from "./data/seo";
 import { SOLUTIONS, TARGET_REGIONS } from "./data/solutions";
 import { s } from "./styleInline";
 import { HOME_DESC, HOME_KEYWORDS, HOME_TITLE, SITE_URL, WHATSAPP_NUMBER } from "./site";
-const WORDS = ["busywork.", "follow ups.", "spreadsheets.", "phone calls.", "lead hunting.", "data.", "emails."];
 
-export default function HomePage() {
+export default function HomePage({ localeCode = "en" }) {
+  const t = getHomeCopy(localeCode);
+  const localeMeta = localeCode !== "en" ? getLocalePage(localeCode) : null;
+  const words = t.hero.words;
   const [wordIdx, setWordIdx] = useState(0);
   const [fName, setFName] = useState("");
   const [fBiz, setFBiz] = useState("");
   const [fNeed, setFNeed] = useState("");
 
   const waLink = `https://wa.me/${WHATSAPP_NUMBER}`;
+  const jsonLd = useMemo(
+    () => (localeMeta ? buildLocaleJsonLd(localeMeta) : homeJsonLd),
+    [localeMeta]
+  );
 
   const rotatingWordEl = (
     <span
-      key={wordIdx}
+      key={`${localeCode}-${wordIdx}`}
       style={{ display: "inline-block", animation: "wordIn .55s cubic-bezier(.2,.8,.2,1)", color: "#7ea7d8" }}
     >
-      {WORDS[wordIdx]}
+      {words[wordIdx % words.length]}
     </span>
   );
 
@@ -31,24 +39,25 @@ export default function HomePage() {
   const onBiz = (e) => setFBiz(e.target.value);
   const onNeed = (e) => setFNeed(e.target.value);
   const previewMsg =
-    "Hi Aisolhub! I am " +
+    t.contact.msgPrefix +
     (fName || "...") +
-    (fBiz ? " from " + fBiz : "") +
-    ". I would like to automate: " +
+    (fBiz ? t.contact.msgFrom + fBiz : "") +
+    t.contact.msgNeed +
     (fNeed || "...");
   const sendWhatsApp = (e) => {
     e.preventDefault();
     const msg =
-      "Hi Aisolhub! I am " +
+      t.contact.msgPrefix +
       (fName || "") +
-      (fBiz ? " from " + fBiz : "") +
-      ". I would like to automate: " +
+      (fBiz ? t.contact.msgFrom + fBiz : "") +
+      t.contact.msgNeed +
       (fNeed || "");
     window.open(waLink + "?text=" + encodeURIComponent(msg), "_blank");
   };
 
   useEffect(() => {
-    const wi = setInterval(() => setWordIdx((v) => (v + 1) % 6), 2600);
+    setWordIdx(0);
+    const wi = setInterval(() => setWordIdx((v) => (v + 1) % words.length), 2600);
     const layoutHw = () => {
       const path = document.querySelector(".hw-path");
       if (!path) return;
@@ -87,7 +96,7 @@ export default function HomePage() {
     window.addEventListener("resize", onHw, { passive: true });
     layoutHw();
     const observers = [];
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       const cardIo = new IntersectionObserver(
         (entries) => {
           entries.forEach((en) => {
@@ -153,40 +162,51 @@ export default function HomePage() {
     }, 400);
     return () => {
       clearInterval(wi);
-      clearTimeout(t);
+      clearTimeout(timer);
       window.removeEventListener("scroll", onHw);
       window.removeEventListener("resize", onHw);
       observers.forEach((o) => o.disconnect());
       if (hwR) cancelAnimationFrame(hwR);
     };
-  }, []);
+  }, [localeCode, words.length]);
 
   return (
-<div data-m-page="1" style={s("background: #f3f4f6; overflow: hidden;")}>
-<Seo title={HOME_TITLE} description={HOME_DESC} keywords={HOME_KEYWORDS} canonical={`${SITE_URL}/`} jsonLd={homeJsonLd} />
+<div data-m-page="1" dir={t.dir} lang={t.code} style={s("background: #f3f4f6; overflow: hidden;")}>
+<Seo
+  title={localeMeta ? localeMeta.title : HOME_TITLE}
+  description={localeMeta ? localeMeta.description : HOME_DESC}
+  keywords={localeMeta ? localeMeta.keywords : HOME_KEYWORDS}
+  canonical={localeMeta ? `${SITE_URL}${localeMeta.path}` : `${SITE_URL}/`}
+  lang={t.code}
+  dir={t.dir}
+  ogLocale={localeMeta ? localeMeta.ogLocale : "en_US"}
+  hreflangLinks={HOME_HREFLANG_LINKS}
+  jsonLd={jsonLd}
+/>
 
 {/* ======== NAV + DARK HERO ======== */}
 <div id="home" style={s("background: #08090b; position: relative;")}>
 
-  <SiteNav variant="home" />
+  {localeCode === "en" ? <LanguageBanner /> : null}
+  <SiteNav variant="home" activeLocale={localeCode} />
 
   <section id="main" data-m-hero="1" data-screen-label="Hero" style={s("position: relative; z-index: 4; max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center;")}>
     <div data-m-htext="1" style={s("display: flex; flex-direction: column; gap: 26px;")}>
-      <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; letter-spacing: 0.12em; text-transform: uppercase;")}>AI services, software &amp; automation studio</div>
-      <h1 data-m-h1="1" style={s("margin: 0; font-size: 56px; line-height: 1.06; letter-spacing: -0.03em; color: #f5f6f7; font-weight: 700; text-wrap: balance; perspective: 600px;")}>Automate the {rotatingWordEl}<br /><span style={s("color: #7ea7d8;")}>Grow the business.</span></h1>
-      <p style={s("margin: 0; font-size: 19px; line-height: 1.6; color: #9ba1a9; max-width: 52ch;")}>We build AI agents, bots, chatbots, AI websites, custom AI apps and peptide storefronts — and handle urgent CRM, GoHighLevel (GHL) and hosting server fixes across the US, UK, Europe, Australia, Saudi Arabia and the UAE.</p>
+      <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; letter-spacing: 0.12em; text-transform: uppercase;")}>{t.hero.kicker}</div>
+      <h1 data-m-h1="1" style={s("margin: 0; font-size: 56px; line-height: 1.06; letter-spacing: -0.03em; color: #f5f6f7; font-weight: 700; text-wrap: balance; perspective: 600px;")}>{t.hero.h1Prefix}{rotatingWordEl}<br /><span style={s("color: #7ea7d8;")}>{t.hero.h1Accent}</span></h1>
+      <p style={s("margin: 0; font-size: 19px; line-height: 1.6; color: #9ba1a9; max-width: 52ch;")}>{t.hero.lead}</p>
       <div data-m-cta="1" style={s("display: flex; gap: 14px; align-items: center;")}>
-        <a className="hvr-3" href={waLink} target="_blank" rel="noopener noreferrer" style={s("background: #2e5e9e; color: #ffffff; padding: 15px 28px; border-radius: 10px; font-weight: 700; font-size: 16px; box-shadow: 0 4px 14px rgba(46,94,158,.4);")}>Chat on WhatsApp →</a>
-        <a className="hvr-4" href="#services" style={s("color: #dcdee2; padding: 15px 24px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); font-weight: 600; font-size: 16px;")}>Explore services</a>
+        <a className="hvr-3" href={waLink} target="_blank" rel="noopener noreferrer" style={s("background: #2e5e9e; color: #ffffff; padding: 15px 28px; border-radius: 10px; font-weight: 700; font-size: 16px; box-shadow: 0 4px 14px rgba(46,94,158,.4);")}>{t.hero.ctaPrimary}</a>
+        <a className="hvr-4" href="#services" style={s("color: #dcdee2; padding: 15px 24px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); font-weight: 600; font-size: 16px;")}>{t.hero.ctaSecondary}</a>
       </div>
       <div data-m-taglines="1" style={s("display: flex; gap: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7d838c;")}>
-        <span>US UK Europe AU Saudi UAE</span><span>Done for you setup</span><span>Support in plain English</span>
+        {t.hero.taglines.map((item) => (<span key={item}>{item}</span>))}
       </div>
     </div>
-    <FlowCanvas />
+    <div dir="ltr"><FlowCanvas /></div>
   </section>
 
-  <div data-screen-label="Tech stack" style={s("position: relative; z-index: 4; border-top: 1px solid rgba(255,255,255,.07); padding: 24px 0; overflow: hidden;")}>
+  <div data-screen-label="Tech stack" dir="ltr" style={s("position: relative; z-index: 4; border-top: 1px solid rgba(255,255,255,.07); padding: 24px 0; overflow: hidden;")}>
     <div style={s("display: flex; width: max-content; gap: 64px; align-items: center; font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; color: #8b9096; animation: marquee 32s linear infinite; padding-right: 64px;")}>
       <div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/1c17f114-1a48-4551-a251-1106e153dff4.svg" alt="n8n" style={s("width: 20px; height: 20px;")} /><span>n8n</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/1503103c-9ccd-4d45-ba6e-ec6f05329f06.svg" alt="Zapier" style={s("width: 20px; height: 20px;")} /><span>Zapier</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/39fc6751-b6b7-4724-984d-954cd09e32c4.svg" alt="Make" style={s("width: 20px; height: 20px;")} /><span>Make</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='700' fill='%237ea7d8'%3EGHL%3C/text%3E%3C/svg%3E" alt="GoHighLevel" style={s("width: 20px; height: 20px; filter: grayscale(1) brightness(1.4); border-radius: 4px;")} /><span>GoHighLevel</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/1bcef5e0-6103-40ec-8581-05269bd1d297.svg" alt="HubSpot" style={s("width: 20px; height: 20px;")} /><span>HubSpot</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/d2837e9c-f0d3-4c57-934b-cfb0c154a0ca.svg" alt="Zoho" style={s("width: 20px; height: 20px;")} /><span>Zoho</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/934f9ac2-0516-4278-b622-bfd6e8920989.svg" alt="LangChain" style={s("width: 20px; height: 20px;")} /><span>LangChain</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/bcd49eb0-93b7-4f41-a1ea-a97b008acffe.svg" alt="Claude" style={s("width: 20px; height: 20px;")} /><span>Claude</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/f55dfbb2-7e28-4c12-9d78-4136b48d599e.svg" alt="Gemini" style={s("width: 20px; height: 20px;")} /><span>Gemini</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/e02ea996-353f-4fc5-85b3-da941b57e288.svg" alt="Hugging Face" style={s("width: 20px; height: 20px;")} /><span>Hugging Face</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/50854f25-ecc7-4904-a03e-b41c72b506d5.svg" alt="WhatsApp" style={s("width: 20px; height: 20px;")} /><span>WhatsApp</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/835ca418-23e5-4525-b701-6b56bc9febb7.svg" alt="Ollama" style={s("width: 20px; height: 20px;")} /><span>Ollama</span></div>
       <div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/1c17f114-1a48-4551-a251-1106e153dff4.svg" alt="n8n" style={s("width: 20px; height: 20px;")} /><span>n8n</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/1503103c-9ccd-4d45-ba6e-ec6f05329f06.svg" alt="Zapier" style={s("width: 20px; height: 20px;")} /><span>Zapier</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/39fc6751-b6b7-4724-984d-954cd09e32c4.svg" alt="Make" style={s("width: 20px; height: 20px;")} /><span>Make</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0f'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='700' fill='%237ea7d8'%3EGHL%3C/text%3E%3C/svg%3E" alt="GoHighLevel" style={s("width: 20px; height: 20px; filter: grayscale(1) brightness(1.4); border-radius: 4px;")} /><span>GoHighLevel</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/1bcef5e0-6103-40ec-8581-05269bd1d297.svg" alt="HubSpot" style={s("width: 20px; height: 20px;")} /><span>HubSpot</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/d2837e9c-f0d3-4c57-934b-cfb0c154a0ca.svg" alt="Zoho" style={s("width: 20px; height: 20px;")} /><span>Zoho</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/934f9ac2-0516-4278-b622-bfd6e8920989.svg" alt="LangChain" style={s("width: 20px; height: 20px;")} /><span>LangChain</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/bcd49eb0-93b7-4f41-a1ea-a97b008acffe.svg" alt="Claude" style={s("width: 20px; height: 20px;")} /><span>Claude</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/f55dfbb2-7e28-4c12-9d78-4136b48d599e.svg" alt="Gemini" style={s("width: 20px; height: 20px;")} /><span>Gemini</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/e02ea996-353f-4fc5-85b3-da941b57e288.svg" alt="Hugging Face" style={s("width: 20px; height: 20px;")} /><span>Hugging Face</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/50854f25-ecc7-4904-a03e-b41c72b506d5.svg" alt="WhatsApp" style={s("width: 20px; height: 20px;")} /><span>WhatsApp</span></div><div style={s("display: flex; align-items: center; gap: 10px;")}><img src="/media/835ca418-23e5-4525-b701-6b56bc9febb7.svg" alt="Ollama" style={s("width: 20px; height: 20px;")} /><span>Ollama</span></div>
@@ -199,17 +219,17 @@ export default function HomePage() {
 {/* ======== SERVICES ======== */}
 <section id="services" data-screen-label="Services" style={s("max-width: 1200px; margin: 0 auto; padding: 96px 32px 40px;")}>
   <div data-m-shead="1" style={s("display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;")}>
-    <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>What we do</div>
-    <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>AI services, automations &amp; rapid fixes</h2>
-    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; max-width: 64ch; line-height: 1.6;")}>AI agents, bots, chatbots, AI software, websites, apps and tools — plus GoHighLevel (GHL) fixes, CRM sync, hosting server fixes and research-peptide storefront development for teams in the US, UK, Europe, Australia, Saudi Arabia and the UAE.</p>
+    <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>{t.services.kicker}</div>
+    <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>{t.services.heading}</h2>
+    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; max-width: 64ch; line-height: 1.6;")}>{t.services.lead}</p>
   </div>
   <div className="svc-stack">
   <figure className="svc-banner">
     <img src="/services-banner.jpg" width="1024" height="381" alt="aisolhub custom AI agents services: n8n, Vapi, Zapier, Make, GoHighLevel and Retell" decoding="async" />
   </figure>
-  <div data-m-chips="1" style={s("display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;")}><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 8px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #34383d;")}>24/7 call answering</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 8px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #34383d;")}>Done for you setup</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 8px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #34383d;")}>Support in plain English</span></div>
+  <div data-m-chips="1" style={s("display: none; flex-wrap: wrap; gap: 8px; margin-bottom: 28px;")}>{t.services.chips.map((c) => (<span key={c} style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 8px 14px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #34383d;")}>{c}</span>))}</div>
   <div data-m-grid="1" className="svc-grid">
-    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" aria-hidden="true"><svg className="s1-svg" viewBox="0 0 1200 650" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" dir="ltr" aria-hidden="true"><svg className="s1-svg" viewBox="0 0 1200 650" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <radialGradient id="s1-rg">
       <stop offset="0%" stopColor="#2e5e9e" stopOpacity=".42" />
@@ -352,8 +372,8 @@ export default function HomePage() {
   <circle r="5" fill="#7ea7d8">
     <animateMotion dur="4s" repeatCount="indefinite" path="M1100 360 C1080 410 1050 445 1010 466" />
   </circle>
-</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>Lead Generation &amp; Client Hunting</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>We build systems that find your next customers for you. They scrape directories and maps, collect contact details, send personalised outreach emails and log every reply.</p><div className="svc-tags"><span className="svc-tag">Scraping</span><span className="svc-tag">Outreach</span><span className="svc-tag">Lead lists</span></div></div></div>
-    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" aria-hidden="true"><svg className="s2-svg" viewBox="0 0 1200 650" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>{t.services.cards[0].title}</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>{t.services.cards[0].body}</p><div className="svc-tags">{t.services.cards[0].tags.map((tg) => (<span key={tg} className="svc-tag">{tg}</span>))}</div></div></div>
+    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" dir="ltr" aria-hidden="true"><svg className="s2-svg" viewBox="0 0 1200 650" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   
   <rect width="1200" height="650" rx="28" fill="#08090b" />
   <path className="s2-line" d="M220 155 Q410.0 236.5 600 318" fill="none" stroke="#2e5e9e" strokeWidth="1.6" opacity=".55" /><path className="s2-line" d="M350 218 Q475.0 268.0 600 318" fill="none" stroke="#2e5e9e" strokeWidth="1.6" opacity=".55" /><path className="s2-line" d="M520 135 Q560.0 226.5 600 318" fill="none" stroke="#2e5e9e" strokeWidth="1.6" opacity=".55" /><path className="s2-line" d="M690 135 Q645.0 226.5 600 318" fill="none" stroke="#2e5e9e" strokeWidth="1.6" opacity=".55" /><path className="s2-line" d="M850 165 Q725.0 241.5 600 318" fill="none" stroke="#2e5e9e" strokeWidth="1.6" opacity=".55" /><path className="s2-line" d="M990 240 Q795.0 279.0 600 318" fill="none" stroke="#2e5e9e" strokeWidth="1.6" opacity=".55" /><path className="s2-line" d="M970 400 Q785.0 359.0 600 318" fill="none" stroke="#2e5e9e" strokeWidth="1.6" opacity=".55" /><path className="s2-line" d="M845 505 Q722.5 411.5 600 318" fill="none" stroke="#2e5e9e" strokeWidth="1.6" opacity=".55" /><path className="s2-line" d="M405 515 Q502.5 416.5 600 318" fill="none" stroke="#2e5e9e" strokeWidth="1.6" opacity=".55" />
@@ -407,8 +427,8 @@ export default function HomePage() {
   <text x="405" y="570" textAnchor="middle" fill="#9ba1a9" fontSize="10" fontFamily="ui-sans-serif, -apple-system, sans-serif">Threads</text>
 </g>
   <circle r="4" fill="#7ea7d8"><animateMotion dur="2.6s" begin="0.0s" repeatCount="indefinite" path="M220 155 Q410.0 236.5 600 318" /></circle><circle r="4" fill="#2e5e9e"><animateMotion dur="3.0s" begin="0.2s" repeatCount="indefinite" path="M350 218 Q475.0 268.0 600 318" /></circle><circle r="4" fill="#7ea7d8"><animateMotion dur="3.4s" begin="0.4s" repeatCount="indefinite" path="M520 135 Q560.0 226.5 600 318" /></circle><circle r="4" fill="#2e5e9e"><animateMotion dur="2.6s" begin="0.6s" repeatCount="indefinite" path="M690 135 Q645.0 226.5 600 318" /></circle><circle r="4" fill="#7ea7d8"><animateMotion dur="3.0s" begin="0.8s" repeatCount="indefinite" path="M850 165 Q725.0 241.5 600 318" /></circle><circle r="4" fill="#2e5e9e"><animateMotion dur="3.4s" begin="1.0s" repeatCount="indefinite" path="M990 240 Q795.0 279.0 600 318" /></circle><circle r="4" fill="#7ea7d8"><animateMotion dur="2.6s" begin="1.2s" repeatCount="indefinite" path="M970 400 Q785.0 359.0 600 318" /></circle><circle r="4" fill="#2e5e9e"><animateMotion dur="3.0s" begin="1.4s" repeatCount="indefinite" path="M845 505 Q722.5 411.5 600 318" /></circle><circle r="4" fill="#7ea7d8"><animateMotion dur="3.4s" begin="1.6s" repeatCount="indefinite" path="M405 515 Q502.5 416.5 600 318" /></circle>
-</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>Social Media on Autopilot</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>We automate your pages so AI handles the talking. Posts go out weeks ahead, ad comments and business questions get a reply in minutes, and interested people are saved as leads in your CRM.</p><div className="svc-tags"><span className="svc-tag">Posts ahead</span><span className="svc-tag">Fast replies</span><span className="svc-tag">CRM leads</span></div></div></div>
-    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" aria-hidden="true"><svg className="s3-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>{t.services.cards[1].title}</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>{t.services.cards[1].body}</p><div className="svc-tags">{t.services.cards[1].tags.map((tg) => (<span key={tg} className="svc-tag">{tg}</span>))}</div></div></div>
+    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" dir="ltr" aria-hidden="true"><svg className="s3-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   
   <rect width="480" height="270" fill="#08090b" />
   <rect x="40" y="14" width="400" height="242" rx="18" fill="#10141b" stroke="#2a313c" strokeWidth="1.3" />
@@ -443,8 +463,8 @@ export default function HomePage() {
       <g><rect x="196" y="844" width="220" height="32" rx="14" fill="#2e5e9e" /><text x="210" y="865" fill="#f5f6f7" fontSize="12" fontFamily="ui-sans-serif, -apple-system, Segoe UI, sans-serif">You're set. We'll remind you.</text></g>
     </g>
   </g>
-</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>AI Customer Replies</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>Tired of answering the same questions all day? An AI agent replies on WhatsApp, Instagram and your website within seconds, using your real prices and policies, and passes the tricky ones to you.</p><div className="svc-tags"><span className="svc-tag">WhatsApp</span><span className="svc-tag">Instant replies</span><span className="svc-tag">24/7</span></div></div></div>
-    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" aria-hidden="true"><svg className="s4-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>{t.services.cards[2].title}</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>{t.services.cards[2].body}</p><div className="svc-tags">{t.services.cards[2].tags.map((tg) => (<span key={tg} className="svc-tag">{tg}</span>))}</div></div></div>
+    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" dir="ltr" aria-hidden="true"><svg className="s4-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   
   <rect width="480" height="270" fill="#08090b" />
 
@@ -508,8 +528,8 @@ export default function HomePage() {
     <rect x="190" y="214" width="254" height="24" rx="8" fill="#2e5e9e" />
     <text x="204" y="230" fill="#f5f6f7" fontSize="10.5" fontFamily="ui-sans-serif, -apple-system, sans-serif" fontWeight="600">2:30 PM  ·  Appointment booked</text>
   </g>
-</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>AI Phone Receptionist</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>Never miss another call. The receptionist picks up around the clock, books appointments straight into your calendar and puts urgent callers through to your phone.</p><div className="svc-tags"><span className="svc-tag">Call answering</span><span className="svc-tag">Booking</span><span className="svc-tag">Routing</span></div></div></div>
-    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" aria-hidden="true"><svg className="s5-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>{t.services.cards[3].title}</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>{t.services.cards[3].body}</p><div className="svc-tags">{t.services.cards[3].tags.map((tg) => (<span key={tg} className="svc-tag">{tg}</span>))}</div></div></div>
+    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" dir="ltr" aria-hidden="true"><svg className="s5-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   
   <rect width="480" height="270" fill="#08090b" />
   <rect x="16" y="14" width="448" height="242" rx="16" fill="#10141b" stroke="#2a313c" strokeWidth="1.3" />
@@ -577,8 +597,8 @@ export default function HomePage() {
     <rect x="28" y="210" width="420" height="36" rx="10" fill="#141a22" stroke="#2e5e9e" />
     <text x="44" y="232" fill="#f5f6f7" fontSize="11" fontFamily="ui-sans-serif, -apple-system, sans-serif">Follow-up sent  ·  “Hi Sarah, still happy to book Thursday 2:30?”</text>
   </g>
-</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>CRM Data Sync &amp; Follow Ups</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>Leads go cold because nobody has time to chase them. Your CRM follows up automatically in GoHighLevel, HubSpot or Zoho, so no enquiry is ever forgotten.</p><div className="svc-tags"><span className="svc-tag">GoHighLevel</span><span className="svc-tag">HubSpot</span><span className="svc-tag">Zoho</span></div></div></div>
-    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" aria-hidden="true"><svg className="s6-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>{t.services.cards[4].title}</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>{t.services.cards[4].body}</p><div className="svc-tags">{t.services.cards[4].tags.map((tg) => (<span key={tg} className="svc-tag">{tg}</span>))}</div></div></div>
+    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" dir="ltr" aria-hidden="true"><svg className="s6-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   
   <rect width="480" height="270" fill="#08090b" />
   <rect x="16" y="16" width="248" height="238" rx="14" fill="#10141b" stroke="#2a313c" />
@@ -608,8 +628,8 @@ export default function HomePage() {
     <text x="322" y="206" fill="#9ba1a9" fontSize="9" fontFamily="ui-sans-serif, -apple-system, sans-serif">to tom@reidrepair.co</text>
     <text x="322" y="230" fill="#7ea7d8" fontSize="9" fontFamily="IBM Plex Mono, ui-monospace, monospace">auto · just now</text>
   </g>
-</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>Daily Admin Automation</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>The invoices, the follow up emails, the copy pasting between apps and Google Sheets. We connect your tools so the admin does itself and your data is always up to date.</p><div className="svc-tags"><span className="svc-tag">Auto emails</span><span className="svc-tag">Sheets sync</span><span className="svc-tag">Invoicing</span></div></div></div>
-    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" aria-hidden="true"><svg className="s7-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>{t.services.cards[5].title}</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>{t.services.cards[5].body}</p><div className="svc-tags">{t.services.cards[5].tags.map((tg) => (<span key={tg} className="svc-tag">{tg}</span>))}</div></div></div>
+    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" dir="ltr" aria-hidden="true"><svg className="s7-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   
   <rect width="480" height="270" fill="#08090b" />
   <g className="s7-doc1">
@@ -657,8 +677,8 @@ export default function HomePage() {
     <text x="294" y="184" fill="#f5f6f7" fontSize="10" fontFamily="ui-sans-serif, -apple-system, sans-serif">50 percent of the fee.</text>
     <text x="294" y="208" fill="#d4e2f4" fontSize="8" fontFamily="IBM Plex Mono, ui-monospace, monospace">source: policies.docx</text>
   </g>
-</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>AI Trained on Your Business</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>An assistant that actually knows your business. We train it on your documents, prices and policies so it answers like your best employee, built with LangChain and LangGraph.</p><div className="svc-tags"><span className="svc-tag">LangChain</span><span className="svc-tag">LangGraph</span><span className="svc-tag">Custom RAG</span></div></div></div>
-    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" aria-hidden="true"><svg className="s8-svg" viewBox="0 0 900 520" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>{t.services.cards[6].title}</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>{t.services.cards[6].body}</p><div className="svc-tags">{t.services.cards[6].tags.map((tg) => (<span key={tg} className="svc-tag">{tg}</span>))}</div></div></div>
+    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" dir="ltr" aria-hidden="true"><svg className="s8-svg" viewBox="0 0 900 520" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="s8-panel" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stopColor="#141a22" />
@@ -765,8 +785,8 @@ export default function HomePage() {
     <rect x="550" y="337" width="76" height="25" rx="12" fill="#141a22" stroke="#2a313c" />
     <text x="588" y="353.5" textAnchor="middle" fontSize="10" fill="#7ea7d8" fontFamily="ui-sans-serif, -apple-system, sans-serif">Stock Sync</text>
   </g>
-</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>Store, Stock &amp; Amazon</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>Orders, stock levels and prices stay synced across your store, Amazon and your spreadsheets. Customers get their tracking updates without you touching a thing.</p><div className="svc-tags"><span className="svc-tag">Amazon</span><span className="svc-tag">Stock sync</span><span className="svc-tag">Order updates</span></div></div></div>
-    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" aria-hidden="true"><svg className="s9-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>{t.services.cards[7].title}</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>{t.services.cards[7].body}</p><div className="svc-tags">{t.services.cards[7].tags.map((tg) => (<span key={tg} className="svc-tag">{tg}</span>))}</div></div></div>
+    <div data-m-scard="1" className="svc-card"><div style={s("padding: 12px 12px 0;")}><div className="svc-well" dir="ltr" aria-hidden="true"><svg className="s9-svg" viewBox="0 0 480 270" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
   
   <rect width="480" height="270" fill="#08090b" />
   <rect x="16" y="16" width="250" height="238" rx="14" fill="#10141b" stroke="#2a313c" />
@@ -790,25 +810,25 @@ export default function HomePage() {
     <text x="320" y="166" fill="#d7dde6" fontSize="10" fontFamily="ui-sans-serif, -apple-system, sans-serif">3 new leads</text>
     <text x="320" y="184" fill="#d7dde6" fontSize="10" fontFamily="ui-sans-serif, -apple-system, sans-serif">Ads ROAS  3.2x</text>
   </g>
-</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>Reports Without Spreadsheets</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>Your sales, bookings and ad numbers arrive as a short summary on WhatsApp or email every morning. No more digging through five dashboards to know how the business is doing.</p><div className="svc-tags"><span className="svc-tag">Daily summaries</span><span className="svc-tag">Sales reports</span><span className="svc-tag">KPIs</span></div></div></div>
+</svg></div></div><div className="svc-body"><h3 style={s("margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.28; color: #101113;")}>{t.services.cards[8].title}</h3><p style={s("margin: 0; font-size: 14.5px; color: #5a5f66; line-height: 1.55;")}>{t.services.cards[8].body}</p><div className="svc-tags">{t.services.cards[8].tags.map((tg) => (<span key={tg} className="svc-tag">{tg}</span>))}</div></div></div>
   </div>
   </div>
   <div style={s("margin-top: 44px; display: flex; flex-direction: column; gap: 18px; align-items: center;")}>
-    <div style={s("font-size: 17px; font-weight: 600; color: #101113;")}>If you do it every day, we can automate it.</div>
-    <div style={s("display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 860px;")}><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>Lead generation</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>AI message replies</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>Google Sheets syncing</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>Web scraping</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>Client hunting</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>Auto emails</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>Quotes and invoices</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>Stock updates</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>Amazon store tasks</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>Review requests</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>Appointment reminders</span><span style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>Daily reports</span></div>
+    <div style={s("font-size: 17px; font-weight: 600; color: #101113;")}>{t.services.automateHeading}</div>
+    <div style={s("display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 860px;")}>{t.services.automatePills.map((p) => (<span key={p} style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 999px; padding: 9px 18px; font-size: 14px; color: #34383d;")}>{p}</span>))}</div>
   </div>
 </section>
 
 <section id="whatsapp-agent" data-screen-label="WhatsApp agent">
-  <WhatsAppAgentPreview />
+  <WhatsAppAgentPreview copy={t.whatsapp} />
 </section>
 
 {/* ======== PROCESS ======== */}
 <section id="process" data-screen-label="Process" style={s("max-width: 1200px; margin: 0 auto; padding: 80px 32px;")}>
   <div data-m-shead="1" style={s("display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px;")}>
-    <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>How it works</div>
-    <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>From audit to autopilot in weeks</h2>
-    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; max-width: 54ch; line-height: 1.6;")}>Your part is a call, a yes and a few check ins. We design, build and keep the system running.</p>
+    <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>{t.process.kicker}</div>
+    <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>{t.process.heading}</h2>
+    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; max-width: 54ch; line-height: 1.6;")}>{t.process.lead}</p>
   </div>
   <div className="hw-path">
     <div className="hw-track" aria-hidden="true"><span className="hw-progress"></span></div>
@@ -816,10 +836,10 @@ export default function HomePage() {
       <div className="hw-rail" aria-hidden="true"><span className="hw-n">01</span></div>
       <div className="hw-panel">
         <div className="hw-head">
-          <div className="hw-kicker"><span className="hw-step">01</span> Audit <b>·</b> 20 min call</div>
-          <h3>Free automation audit</h3>
+          <div className="hw-kicker"><span className="hw-step">01</span> {t.process.steps[0].tag} <b>·</b> {t.process.steps[0].time}</div>
+          <h3>{t.process.steps[0].title}</h3>
         </div>
-        <div className="hw-viz" aria-hidden="true">
+        <div className="hw-viz" dir="ltr" aria-hidden="true">
           <div className="hw-mock">
             <div className="hw-mock-bar"><span className="hw-dots"><i></i><i></i><i></i></span><span>Audit call</span></div>
             <div className="hw-mock-body hw-mock-screen">
@@ -860,12 +880,12 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hw-more">
-          <p>We spend twenty minutes finding where your team loses hours and which fixes pay back fastest. No deck. No homework.</p>
+          <p>{t.process.steps[0].summary}</p>
           <div className="hw-roles">
-            <div className="hw-role"><span>You</span><p>Join a short call. Bring whatever is already on your mind.</p></div>
-            <div className="hw-role"><span>We</span><p>Map the leaks and rank the three highest payback automations.</p></div>
+            <div className="hw-role"><span>{t.process.youLabel}</span><p>{t.process.steps[0].you}</p></div>
+            <div className="hw-role"><span>{t.process.weLabel}</span><p>{t.process.steps[0].we}</p></div>
           </div>
-          <div className="hw-out"><em>You leave with</em>A clear list of what to automate first, and what to leave alone.</div>
+          <div className="hw-out"><em>{t.process.leaveLabel}</em>{t.process.steps[0].out}</div>
         </div>
       </div>
     </article>
@@ -873,10 +893,10 @@ export default function HomePage() {
       <div className="hw-rail" aria-hidden="true"><span className="hw-n">02</span></div>
       <div className="hw-panel">
         <div className="hw-head">
-          <div className="hw-kicker"><span className="hw-step">02</span> Plan <b>·</b> same day</div>
-          <h3>Blueprint and quote</h3>
+          <div className="hw-kicker"><span className="hw-step">02</span> {t.process.steps[1].tag} <b>·</b> {t.process.steps[1].time}</div>
+          <h3>{t.process.steps[1].title}</h3>
         </div>
-        <div className="hw-viz" aria-hidden="true">
+        <div className="hw-viz" dir="ltr" aria-hidden="true">
           <div className="hw-mock">
             <div className="hw-mock-bar"><span>Blueprint</span><span>Same day</span></div>
             <div className="hw-mock-body hw-mock-screen">
@@ -913,12 +933,12 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hw-more">
-          <p>You get a short plan in plain English. What we will build, what it costs and roughly how many hours it gives back.</p>
+          <p>{t.process.steps[1].summary}</p>
           <div className="hw-roles">
-            <div className="hw-role"><span>You</span><p>Read it. Ask questions. Say yes, no or not yet.</p></div>
-            <div className="hw-role"><span>We</span><p>Write the scope, the number and the hours you should get back.</p></div>
+            <div className="hw-role"><span>{t.process.youLabel}</span><p>{t.process.steps[1].you}</p></div>
+            <div className="hw-role"><span>{t.process.weLabel}</span><p>{t.process.steps[1].we}</p></div>
           </div>
-          <div className="hw-out"><em>You leave with</em>A fixed quote and a build plan you can show a partner.</div>
+          <div className="hw-out"><em>{t.process.leaveLabel}</em>{t.process.steps[1].out}</div>
         </div>
       </div>
     </article>
@@ -926,10 +946,10 @@ export default function HomePage() {
       <div className="hw-rail" aria-hidden="true"><span className="hw-n">03</span></div>
       <div className="hw-panel">
         <div className="hw-head">
-          <div className="hw-kicker"><span className="hw-step">03</span> Build <b>·</b> 2 to 4 weeks</div>
-          <h3>Build and launch</h3>
+          <div className="hw-kicker"><span className="hw-step">03</span> {t.process.steps[2].tag} <b>·</b> {t.process.steps[2].time}</div>
+          <h3>{t.process.steps[2].title}</h3>
         </div>
-        <div className="hw-viz" aria-hidden="true">
+        <div className="hw-viz" dir="ltr" aria-hidden="true">
           <div className="hw-mock">
             <div className="hw-mock-bar"><span>Workflow</span><span className="hw-live"><i></i> Live</span></div>
             <div className="hw-mock-body hw-mock-screen">
@@ -960,12 +980,12 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hw-more">
-          <p>We build it, test it on your real calls and data, then train your team. Most projects go live within a month.</p>
+          <p>{t.process.steps[2].summary}</p>
           <div className="hw-roles">
-            <div className="hw-role"><span>You</span><p>A few check ins. Share logins and say when something feels off.</p></div>
-            <div className="hw-role"><span>We</span><p>Build, test, train and hand it over ready to run.</p></div>
+            <div className="hw-role"><span>{t.process.youLabel}</span><p>{t.process.steps[2].you}</p></div>
+            <div className="hw-role"><span>{t.process.weLabel}</span><p>{t.process.steps[2].we}</p></div>
           </div>
-          <div className="hw-out"><em>You leave with</em>A live system and a team that knows how to use it.</div>
+          <div className="hw-out"><em>{t.process.leaveLabel}</em>{t.process.steps[2].out}</div>
         </div>
       </div>
     </article>
@@ -973,10 +993,10 @@ export default function HomePage() {
       <div className="hw-rail" aria-hidden="true"><span className="hw-n">04</span></div>
       <div className="hw-panel">
         <div className="hw-head">
-          <div className="hw-kicker"><span className="hw-step">04</span> Keep <b>·</b> ongoing</div>
-          <h3>Monitor and improve</h3>
+          <div className="hw-kicker"><span className="hw-step">04</span> {t.process.steps[3].tag} <b>·</b> {t.process.steps[3].time}</div>
+          <h3>{t.process.steps[3].title}</h3>
         </div>
-        <div className="hw-viz" aria-hidden="true">
+        <div className="hw-viz" dir="ltr" aria-hidden="true">
           <div className="hw-mock">
             <div className="hw-mock-bar"><span>Systems</span><span className="hw-run"><i></i> Running</span></div>
             <div className="hw-mock-body hw-mock-screen">
@@ -1008,19 +1028,19 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hw-more">
-          <p>We keep an eye on everything, fix whatever breaks and keep adding improvements as the business grows.</p>
+          <p>{t.process.steps[3].summary}</p>
           <div className="hw-roles">
-            <div className="hw-role"><span>You</span><p>Run the business. Message us if something new starts eating time.</p></div>
-            <div className="hw-role"><span>We</span><p>Watch the system, fix issues and keep tightening it.</p></div>
+            <div className="hw-role"><span>{t.process.youLabel}</span><p>{t.process.steps[3].you}</p></div>
+            <div className="hw-role"><span>{t.process.weLabel}</span><p>{t.process.steps[3].we}</p></div>
           </div>
-          <div className="hw-out"><em>You leave with</em>Something that stays live and keeps getting better.</div>
+          <div className="hw-out"><em>{t.process.leaveLabel}</em>{t.process.steps[3].out}</div>
         </div>
       </div>
     </article>
   </div>
   <div className="hw-next">
-    <p>Start with the free audit. Twenty minutes. Nothing to prepare.</p>
-    <a href="#contact">Book the call</a>
+    <p>{t.process.nextText}</p>
+    <a href="#contact">{t.process.nextCta}</a>
   </div>
 </section>
 
@@ -1029,32 +1049,32 @@ export default function HomePage() {
   <div style={s("max-width: 1200px; margin: 0 auto; padding: 0 32px;")}>
     <div data-m-rhead="1" style={s("display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px;")}>
       <div style={s("display: flex; flex-direction: column; gap: 14px;")}>
-        <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; letter-spacing: 0.12em; text-transform: uppercase;")}>Client results</div>
-        <h2 data-m-h2="1" style={s("margin: 0; font-size: 52px; letter-spacing: -0.03em; font-weight: 700; color: #f5f6f7; line-height: 1.05;")}>Proof, not promises.</h2>
+        <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; letter-spacing: 0.12em; text-transform: uppercase;")}>{t.results.kicker}</div>
+        <h2 data-m-h2="1" style={s("margin: 0; font-size: 52px; letter-spacing: -0.03em; font-weight: 700; color: #f5f6f7; line-height: 1.05;")}>{t.results.heading}</h2>
       </div>
-      <Link className="hvr-5" to="/work" style={s("flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; color: #7ea7d8; border: 1px solid rgba(126,167,216,.35); border-radius: 8px; padding: 11px 18px;")}>View all work →</Link>
+      <Link className="hvr-5" to="/work" style={s("flex-shrink: 0; font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; color: #7ea7d8; border: 1px solid rgba(126,167,216,.35); border-radius: 8px; padding: 11px 18px;")}>{t.results.viewAll}</Link>
     </div>
       <div data-m-crow="1" style={s("display: grid; grid-template-columns: 1fr 1fr; gap: 72px; padding: 64px 0; border-top: 1px solid rgba(255,255,255,.07); align-items: center;")}>
         <div data-m-ctext="1" style={s("display: flex; flex-direction: column; gap: 18px; justify-content: center;")}>
           <div style={s("display: flex; align-items: baseline; gap: 14px;")}>
             <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; display: none")}>/01</span>
-            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6f757e; letter-spacing: 0.1em; text-transform: uppercase;")}>AI memory engine</span>
+            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6f757e; letter-spacing: 0.1em; text-transform: uppercase;")}>{t.results.cases[0].kicker}</span>
           </div>
           <div style={s("display: flex; align-items: baseline; gap: 16px;")}>
-            <span data-m-metric="1" style={s("font-size: 96px; font-weight: 700; letter-spacing: -0.05em; line-height: .9; color: #f5f6f7;")}>24/7</span>
-            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; max-width: 90px; line-height: 1.5;")}>ticket triage</span>
+            <span data-m-metric="1" style={s("font-size: 96px; font-weight: 700; letter-spacing: -0.05em; line-height: .9; color: #f5f6f7;")}>{t.results.cases[0].metric}</span>
+            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; max-width: 90px; line-height: 1.5;")}>{t.results.cases[0].metricLabel}</span>
           </div>
           <div style={s("width: 56px; height: 2px; background: #7ea7d8;")}></div>
-          <div style={s("font-size: 24px; font-weight: 600; color: #f5f6f7; letter-spacing: -0.01em; text-wrap: balance;")}>Tickets analysed before your team opens the inbox.</div>
-          <p style={s("margin: 0; font-size: 15.5px; color: #9aa0a8; line-height: 1.7; max-width: 46ch;")}>Built an enterprise grade AI Support Ticket Intelligence system that monitors Zendesk tickets, analyses conversation history, prioritises urgency, prevents duplicate escalations and prepares responses while keeping sensitive customer data protected.</p>
+          <div style={s("font-size: 24px; font-weight: 600; color: #f5f6f7; letter-spacing: -0.01em; text-wrap: balance;")}>{t.results.cases[0].title}</div>
+          <p style={s("margin: 0; font-size: 15.5px; color: #9aa0a8; line-height: 1.7; max-width: 46ch;")}>{t.results.cases[0].body}</p>
         </div>
-        <div data-m-cmedia="1" style={s("position: relative; padding: 0 20px 20px 0;")}>
+        <div data-m-cmedia="1" dir="ltr" style={s("position: relative; padding: 0 20px 20px 0;")}>
           <div style={s("position: absolute; inset: 20px 0 0 20px; border: 1px solid rgba(126,167,216,.35); border-radius: 16px; pointer-events: none;")}></div>
           <div style={s("position: relative; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; background: #111318;")}>
             <div style={s("display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,.07);")}>
               <div style={s("display: flex; align-items: center; gap: 8px;")}>
                 <span style={s("width: 8px; height: 8px; border-radius: 50%; background: #3fbf7f;")}></span>
-                <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6f757e;")}>automation running</span>
+                <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6f757e;")}>{t.results.runningBadge}</span>
               </div>
               <span className="case-sig" aria-hidden="true"><svg viewBox="0 0 48 48" width="14" height="14"><g fill="#7ea7d8" transform="translate(24 24) rotate(-34)"><rect x="-7.2" y="-13.6" width="26.4" height="9.4" rx="4.7" /><rect x="-19.2" y="4.2" width="26.4" height="9.4" rx="4.7" /></g></svg>aisolhub</span>
             </div>
@@ -1070,13 +1090,13 @@ export default function HomePage() {
         </div>
       </div>
       <div data-m-crow="1" style={s("display: grid; grid-template-columns: 1fr 1fr; gap: 72px; padding: 64px 0; border-top: 1px solid rgba(255,255,255,.07); align-items: center;")}>
-        <div data-m-cmedia="1" style={s("position: relative; padding: 0 0 20px 20px;")}>
+        <div data-m-cmedia="1" dir="ltr" style={s("position: relative; padding: 0 0 20px 20px;")}>
           <div style={s("position: absolute; inset: 20px 20px 0 0; border: 1px solid rgba(126,167,216,.35); border-radius: 16px; pointer-events: none;")}></div>
           <div style={s("position: relative; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; background: #111318;")}>
             <div style={s("display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,.07);")}>
               <div style={s("display: flex; align-items: center; gap: 8px;")}>
                 <span style={s("width: 8px; height: 8px; border-radius: 50%; background: #3fbf7f;")}></span>
-                <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6f757e;")}>automation running</span>
+                <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6f757e;")}>{t.results.runningBadge}</span>
               </div>
               <span className="case-sig" aria-hidden="true"><svg viewBox="0 0 48 48" width="14" height="14"><g fill="#7ea7d8" transform="translate(24 24) rotate(-34)"><rect x="-7.2" y="-13.6" width="26.4" height="9.4" rx="4.7" /><rect x="-19.2" y="4.2" width="26.4" height="9.4" rx="4.7" /></g></svg>aisolhub</span>
             </div>
@@ -1093,38 +1113,38 @@ export default function HomePage() {
         <div data-m-ctext="1" style={s("display: flex; flex-direction: column; gap: 18px; justify-content: center;")}>
           <div style={s("display: flex; align-items: baseline; gap: 14px;")}>
             <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; display: none")}>/02</span>
-            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6f757e; letter-spacing: 0.1em; text-transform: uppercase;")}>Lead operations</span>
+            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6f757e; letter-spacing: 0.1em; text-transform: uppercase;")}>{t.results.cases[1].kicker}</span>
           </div>
           <div style={s("display: flex; align-items: baseline; gap: 16px;")}>
-            <span data-m-metric="1" style={s("font-size: 96px; font-weight: 700; letter-spacing: -0.05em; line-height: .9; color: #f5f6f7;")}>1m</span>
-            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; max-width: 90px; line-height: 1.5;")}>to CRM</span>
+            <span data-m-metric="1" style={s("font-size: 96px; font-weight: 700; letter-spacing: -0.05em; line-height: .9; color: #f5f6f7;")}>{t.results.cases[1].metric}</span>
+            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; max-width: 90px; line-height: 1.5;")}>{t.results.cases[1].metricLabel}</span>
           </div>
           <div style={s("width: 56px; height: 2px; background: #7ea7d8;")}></div>
-          <div style={s("font-size: 24px; font-weight: 600; color: #f5f6f7; letter-spacing: -0.01em; text-wrap: balance;")}>New leads scored and routed without manual sorting.</div>
-          <p style={s("margin: 0; font-size: 15.5px; color: #9aa0a8; line-height: 1.7; max-width: 46ch;")}>AI scores incoming leads, routes hot prospects into the right CRM pipeline and triggers follow up workflows automatically. Sales gets notified in Slack or email while records stay synced without copy paste.</p>
+          <div style={s("font-size: 24px; font-weight: 600; color: #f5f6f7; letter-spacing: -0.01em; text-wrap: balance;")}>{t.results.cases[1].title}</div>
+          <p style={s("margin: 0; font-size: 15.5px; color: #9aa0a8; line-height: 1.7; max-width: 46ch;")}>{t.results.cases[1].body}</p>
         </div>
       </div>
       <div data-m-crow="1" style={s("display: grid; grid-template-columns: 1fr 1fr; gap: 72px; padding: 64px 0; border-top: 1px solid rgba(255,255,255,.07); align-items: center;")}>
         <div data-m-ctext="1" style={s("display: flex; flex-direction: column; gap: 18px; justify-content: center;")}>
           <div style={s("display: flex; align-items: baseline; gap: 14px;")}>
             <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; display: none")}>/03</span>
-            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6f757e; letter-spacing: 0.1em; text-transform: uppercase;")}>Call data sync</span>
+            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #6f757e; letter-spacing: 0.1em; text-transform: uppercase;")}>{t.results.cases[2].kicker}</span>
           </div>
           <div style={s("display: flex; align-items: baseline; gap: 16px;")}>
-            <span data-m-metric="1" style={s("font-size: 96px; font-weight: 700; letter-spacing: -0.05em; line-height: .9; color: #f5f6f7;")}>0</span>
-            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; max-width: 90px; line-height: 1.5;")}>manual logs</span>
+            <span data-m-metric="1" style={s("font-size: 96px; font-weight: 700; letter-spacing: -0.05em; line-height: .9; color: #f5f6f7;")}>{t.results.cases[2].metric}</span>
+            <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; max-width: 90px; line-height: 1.5;")}>{t.results.cases[2].metricLabel}</span>
           </div>
           <div style={s("width: 56px; height: 2px; background: #7ea7d8;")}></div>
-          <div style={s("font-size: 24px; font-weight: 600; color: #f5f6f7; letter-spacing: -0.01em; text-wrap: balance;")}>Every call logged. CRM updated automatically.</div>
-          <p style={s("margin: 0; font-size: 15.5px; color: #9aa0a8; line-height: 1.7; max-width: 46ch;")}>GoHighLevel and Zapier workflows sync call data, contact records and pipeline stages across tools in real time. No more manual logging after sales calls or chasing missing contact details.</p>
+          <div style={s("font-size: 24px; font-weight: 600; color: #f5f6f7; letter-spacing: -0.01em; text-wrap: balance;")}>{t.results.cases[2].title}</div>
+          <p style={s("margin: 0; font-size: 15.5px; color: #9aa0a8; line-height: 1.7; max-width: 46ch;")}>{t.results.cases[2].body}</p>
         </div>
-        <div data-m-cmedia="1" style={s("position: relative; padding: 0 20px 20px 0;")}>
+        <div data-m-cmedia="1" dir="ltr" style={s("position: relative; padding: 0 20px 20px 0;")}>
           <div style={s("position: absolute; inset: 20px 0 0 20px; border: 1px solid rgba(126,167,216,.35); border-radius: 16px; pointer-events: none;")}></div>
           <div style={s("position: relative; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; overflow: hidden; background: #111318;")}>
             <div style={s("display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid rgba(255,255,255,.07);")}>
               <div style={s("display: flex; align-items: center; gap: 8px;")}>
                 <span style={s("width: 8px; height: 8px; border-radius: 50%; background: #3fbf7f;")}></span>
-                <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6f757e;")}>automation running</span>
+                <span style={s("font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6f757e;")}>{t.results.runningBadge}</span>
               </div>
               <span className="case-sig" aria-hidden="true"><svg viewBox="0 0 48 48" width="14" height="14"><g fill="#7ea7d8" transform="translate(24 24) rotate(-34)"><rect x="-7.2" y="-13.6" width="26.4" height="9.4" rx="4.7" /><rect x="-19.2" y="4.2" width="26.4" height="9.4" rx="4.7" /></g></svg>aisolhub</span>
             </div>
@@ -1145,32 +1165,38 @@ export default function HomePage() {
 {/* ======== SPECIALTIES & GLOBAL COVERAGE ======== */}
 <section id="specialties" className="spec-sec" data-screen-label="Specialties">
   <div className="spec-head">
-    <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>Dedicated solutions</div>
-    <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>Specialized AI builds &amp; technical fixes</h2>
-    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; max-width: 64ch; line-height: 1.6;")}>Explore dedicated engineering hubs for AI software, chatbots, CRM &amp; GoHighLevel troubleshooting, hosting server repair and research-peptide web development.</p>
+    <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>{t.specialties.kicker}</div>
+    <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>{t.specialties.heading}</h2>
+    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; max-width: 64ch; line-height: 1.6;")}>{t.specialties.lead}</p>
   </div>
   <div className="spec-grid">
-    {SOLUTIONS.map((sol) => (
-      <Link key={sol.slug} to={sol.path} className="spec-card">
-        <span className="spec-kicker">{sol.kicker}</span>
-        <h3>{sol.shortTitle}</h3>
-        <p>{sol.description}</p>
-        <span className="spec-link">Explore service →</span>
-      </Link>
-    ))}
+    {SOLUTIONS.map((sol) => {
+      const loc = t.specialties.solutionCards?.find((c) => c.slug === sol.slug);
+      return (
+        <Link key={sol.slug} to={sol.path} className="spec-card">
+          <span className="spec-kicker">{loc ? loc.kicker : sol.kicker}</span>
+          <h3>{loc ? loc.shortTitle : sol.shortTitle}</h3>
+          <p>{loc ? loc.description : sol.description}</p>
+          <span className="spec-link">{t.specialties.explore}</span>
+        </Link>
+      );
+    })}
   </div>
   <div className="spec-regions">
     <div className="spec-regions-head">
-      <span>Global delivery</span>
-      <strong>Serving businesses across 6 core markets</strong>
+      <span>{t.specialties.regionsKicker}</span>
+      <strong>{t.specialties.regionsHeading}</strong>
     </div>
     <div className="spec-regions-grid">
-      {TARGET_REGIONS.map((region) => (
-        <div key={region.code} className="spec-region-item">
-          <strong>{region.name}</strong>
-          <span>{region.hubs}</span>
-        </div>
-      ))}
+      {TARGET_REGIONS.map((region) => {
+        const loc = t.specialties.regionCards?.find((r) => r.code === region.code);
+        return (
+          <Link key={region.code} to={region.path} className="spec-region-item">
+            <strong>{loc ? loc.name : region.name}</strong>
+            <span>{loc ? loc.hubs : region.hubs}</span>
+          </Link>
+        );
+      })}
     </div>
   </div>
 </section>
@@ -1181,21 +1207,21 @@ export default function HomePage() {
     <img src="/dp.png" alt="Elif, automation engineer at aisolhub" width="640" height="640" />
   </figure>
   <div style={s("display: flex; flex-direction: column; gap: 16px;")}>
-    <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>Who we are</div>
-    <h2 data-m-h2="1" style={s("margin: 0; font-size: 36px; letter-spacing: -0.02em; font-weight: 700;")}>Builders first, consultants second</h2>
-    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; line-height: 1.7;")}>We are a hands-on AI software and automation engineering team serving founders and operators across the US, UK, Europe, Australia, Saudi Arabia and the UAE. Whether you need custom AI agents, AI websites and apps, urgent GoHighLevel/CRM or hosting server fixes, or a research-peptide ecommerce build, you get working systems and full code ownership — never a fifty-page slide deck.</p>
-    <a className="hvr-6" href={waLink} target="_blank" rel="noopener noreferrer" style={s("align-self: flex-start; background: #101113; color: #ffffff; padding: 13px 24px; border-radius: 10px; font-weight: 600; font-size: 15px;")}>Start with a free audit</a>
+    <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>{t.about.kicker}</div>
+    <h2 data-m-h2="1" style={s("margin: 0; font-size: 36px; letter-spacing: -0.02em; font-weight: 700;")}>{t.about.heading}</h2>
+    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; line-height: 1.7;")}>{t.about.body}</p>
+    <a className="hvr-6" href={waLink} target="_blank" rel="noopener noreferrer" style={s("align-self: flex-start; background: #101113; color: #ffffff; padding: 13px 24px; border-radius: 10px; font-weight: 600; font-size: 15px;")}>{t.about.cta}</a>
   </div>
 </section>
 
 {/* ======== FAQ ======== */}
 <section id="faq" data-screen-label="FAQ" style={s("max-width: 820px; margin: 0 auto; padding: 0 32px 96px;")}>
   <div data-m-shead="1" style={s("display: flex; flex-direction: column; gap: 12px; margin-bottom: 36px;")}>
-    <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>Questions we get</div>
-    <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>Common questions</h2>
+    <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>{t.faq.kicker}</div>
+    <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>{t.faq.heading}</h2>
   </div>
   <div style={s("display: flex; flex-direction: column; gap: 12px;")}>
-    {FAQS.map((item) => (
+    {t.faq.items.map((item) => (
       <details key={item.q} style={s("background: #ffffff; border: 1px solid #e9eaec; border-radius: 12px; padding: 18px 22px;")}>
         <summary style={s("cursor: pointer; font-weight: 600; font-size: 16.5px; list-style: none;")}>{item.q}</summary>
         <p style={s("margin: 12px 0 4px; font-size: 15px; color: #5a5f66; line-height: 1.65;")}>{item.a}</p>
@@ -1208,45 +1234,45 @@ export default function HomePage() {
 <section id="contact" className="wa-wrap" data-screen-label="Contact" style={s("background: #08090b; padding: 96px 0 88px; position: relative;")}>
   <div className="contact-inner" data-m-grid="1">
     <div className="contact-copy" style={s("display: flex; flex-direction: column; gap: 18px;")}>
-      <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; letter-spacing: 0.12em; text-transform: uppercase;")}>Get started</div>
-      <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700; color: #f5f6f7; text-wrap: balance;")}>Tell us what is eating your time</h2>
-      <p style={s("margin: 0; font-size: 17px; color: #9ba1a9; line-height: 1.7;")}>Fill this in and it opens a WhatsApp chat with your message ready to send. We reply the same day with available audit slots.</p>
-      <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; color: #7d838c; line-height: 2;")}>Free 20 minute audit call<br />Fixed price quote, no hourly billing<br />No commitment required</div>
+      <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; letter-spacing: 0.12em; text-transform: uppercase;")}>{t.contact.kicker}</div>
+      <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700; color: #f5f6f7; text-wrap: balance;")}>{t.contact.heading}</h2>
+      <p style={s("margin: 0; font-size: 17px; color: #9ba1a9; line-height: 1.7;")}>{t.contact.lead}</p>
+      <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13.5px; color: #7d838c; line-height: 2;")}>{t.contact.bullets.map((b, idx) => (<span key={b}>{b}{idx < t.contact.bullets.length - 1 ? <br /> : null}</span>))}</div>
     </div>
     <form className="wa-panel" onSubmit={sendWhatsApp}>
       <div className="wa-stamp">/ SEND</div>
       <div style={s("display: flex; align-items: center; gap: 12px; padding: 22px 24px 8px;")}>
         <span style={s("width: 10px; height: 10px; border-radius: 50%; background: #7ea7d8;")}></span>
-        <span style={s("font-weight: 600; font-size: 15px; color: #f5f6f7;")}>New audit brief</span>
-        <span style={s("margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6f757e; letter-spacing: 0.08em; padding-right: 52px;")}>WHATSAPP</span>
+        <span style={s("font-weight: 600; font-size: 15px; color: #f5f6f7;")}>{t.contact.formTitle}</span>
+        <span style={s("margin-inline-start: auto; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6f757e; letter-spacing: 0.08em; padding-inline-end: 52px;")}>WHATSAPP</span>
       </div>
       <div style={s("padding: 12px 24px 24px; display: flex; flex-direction: column; gap: 18px;")}>
         <div style={s("display: grid; grid-template-columns: 1fr 1fr; gap: 20px;")}>
           <label style={s("display: block;")}>
-            <span className="wa-label">Name</span>
-            <input className="wa-field" value={fName} onChange={onName} placeholder="Your name" />
+            <span className="wa-label">{t.contact.nameLabel}</span>
+            <input className="wa-field" value={fName} onChange={onName} placeholder={t.contact.namePh} />
           </label>
           <label style={s("display: block;")}>
-            <span className="wa-label">Business</span>
-            <input className="wa-field" value={fBiz} onChange={onBiz} placeholder="Company or shop" />
+            <span className="wa-label">{t.contact.bizLabel}</span>
+            <input className="wa-field" value={fBiz} onChange={onBiz} placeholder={t.contact.bizPh} />
           </label>
         </div>
         <label style={s("display: block;")}>
-          <span className="wa-label">What to automate</span>
-          <textarea className="wa-field" value={fNeed} onChange={onNeed} rows="3" placeholder="Calls, leads, follow ups, stock, reports..."></textarea>
+          <span className="wa-label">{t.contact.needLabel}</span>
+          <textarea className="wa-field" value={fNeed} onChange={onNeed} rows="3" placeholder={t.contact.needPh}></textarea>
         </label>
         <div className="wa-preview">
-          <strong>Ready to send</strong>
+          <strong>{t.contact.readyLabel}</strong>
           {previewMsg}
         </div>
-        <button className="wa-send" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.87 9.87 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01z" fill="#ffffff" /><path d="M16.63 14.43c-.22-.11-1.3-.64-1.5-.71-.2-.08-.35-.11-.5.11-.15.22-.57.71-.7.86-.13.15-.26.16-.48.05-.22-.11-.93-.34-1.77-1.09-.65-.58-1.09-1.3-1.22-1.52-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.68-1.65-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.06-.59.28-.2.22-.77.75-.77 1.82s.79 2.11.9 2.26c.11.15 1.55 2.37 3.76 3.32 1.4.6 1.95.65 2.65.55.4-.06 1.3-.53 1.48-1.04.18-.51.18-.95.13-1.04-.05-.1-.2-.15-.42-.26z" fill="#2e5e9e" /></svg> Send the brief</button>
-        <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #6f757e; text-align: center;")}>Opens WhatsApp with this message. Nothing is stored on this page.</div>
+        <button className="wa-send" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.87 9.87 0 0 0 4.76 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.01z" fill="#ffffff" /><path d="M16.63 14.43c-.22-.11-1.3-.64-1.5-.71-.2-.08-.35-.11-.5.11-.15.22-.57.71-.7.86-.13.15-.26.16-.48.05-.22-.11-.93-.34-1.77-1.09-.65-.58-1.09-1.3-1.22-1.52-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.06-.11-.5-1.2-.68-1.65-.18-.43-.36-.37-.5-.38h-.43c-.15 0-.39.06-.59.28-.2.22-.77.75-.77 1.82s.79 2.11.9 2.26c.11.15 1.55 2.37 3.76 3.32 1.4.6 1.95.65 2.65.55.4-.06 1.3-.53 1.48-1.04.18-.51.18-.95.13-1.04-.05-.1-.2-.15-.42-.26z" fill="#2e5e9e" /></svg> {t.contact.submitBtn}</button>
+        <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: #6f757e; text-align: center;")}>{t.contact.note}</div>
       </div>
     </form>
   </div>
 </section>
 
-<SiteFooter />
+<SiteFooter localeCode={localeCode} />
 </div>
   );
 }

@@ -1,61 +1,81 @@
-import { OG_IMAGE, SITE_URL } from "../site.js";
+import { HOME_DESC, HOME_TITLE, OG_IMAGE, SITE_URL, WORK_DESC, WORK_TITLE } from "../site.js";
 import { projectsData } from "./projects.js";
+import { SOLUTIONS } from "./solutions.js";
 
 export const INDEX_ROBOTS = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+export const SEO_LAST_MODIFIED = "2026-12-22";
+
+export const AREA_SERVED = [
+  { "@type": "Country", name: "United States" },
+  { "@type": "Country", name: "United Kingdom" },
+  { "@type": "AdministrativeArea", name: "European Union" },
+  { "@type": "Country", name: "Australia" },
+  { "@type": "Country", name: "Saudi Arabia" },
+  { "@type": "Country", name: "United Arab Emirates" },
+  { "@type": "City", name: "Dubai" },
+  { "@type": "City", name: "Riyadh" },
+  { "@type": "City", name: "London" },
+  { "@type": "City", name: "Sydney" },
+  { "@type": "City", name: "New York" },
+];
 
 export const FAQS = [
   {
-    q: "Do I need a developer on staff for n8n and AI agents?",
-    a: "No. We handle setup, testing and maintenance. You stay on WhatsApp. We run the automations, AI agents and CRM.",
+    q: "What AI services, AI software and AI tools does AI Solution Hub provide?",
+    a: "We build and deploy custom AI agents, AI bots, WhatsApp and website AI chatbots, AI voice receptionists, custom AI websites, AI web apps, AI editors and n8n / Make / Zapier automations tailored to your stack.",
   },
   {
-    q: "What automations do you actually build?",
-    a: "n8n, Make and Zapier workflows, AI agents, lead hunting, CRM sync and WhatsApp. You get a working system, not a slide deck.",
+    q: "Do I need a developer on staff for AI agents and n8n automation?",
+    a: "No. We handle setup, testing, hosting and maintenance. You stay on WhatsApp while we run and monitor your AI agents, chatbots, automations and CRM integrations.",
   },
   {
-    q: "Can you set up an AI phone receptionist?",
-    a: "Yes. It answers calls, books appointments and logs the conversation in your CRM.",
+    q: "Do you handle GoHighLevel (GHL) fixes and CRM fixes?",
+    a: "Yes. We fix broken GoHighLevel workflows, duplicate contacts, A2P/email deliverability, calendar syncs, HubSpot, Zoho and Salesforce integrations, plus failing n8n, Make and Zapier webhooks.",
   },
   {
-    q: "How long does a typical project take?",
-    a: "Simple automations take a few days. AI agents, voice receptionists, n8n and CRM builds usually take two to four weeks. We test on your real calls and data.",
+    q: "Do you provide hosting and server fixes for slow or down websites?",
+    a: "Yes. We troubleshoot VPS and cloud servers (AWS, DigitalOcean, cPanel, Vercel, Cloudflare, Docker, Linux), fix 502/504 errors, SSL/DNS/SPF/DKIM issues, speed bottlenecks and zero-downtime migrations.",
   },
   {
-    q: "Which tools do you work with?",
-    a: "n8n, Zapier, Make, GoHighLevel, HubSpot, Zoho, WhatsApp and AI agents. If your tool has an API, we can connect it.",
+    q: "Are you a peptides website builder and peptides dev expert?",
+    a: "Yes. We have built storefronts, COA-trained AI support, stock sync and automation systems for real research-peptide brands including PeptideX Research, Primal Peps and Tigerlabz.",
   },
   {
-    q: "How much do automation and data services cost?",
-    a: "You get a fixed quote after a free audit. Most clients cover the cost in a few months.",
+    q: "Can you build custom AI websites, AI apps and AI editors?",
+    a: "Yes. Beyond automation, we act as an AI software provider shipping fast SEO-ready AI websites, internal AI apps, SaaS platforms and custom AI editing tools with full source-code ownership.",
   },
   {
-    q: "Do you also handle CRM sync and data services?",
-    a: "Yes. We keep leads, stock and reports accurate in your CRM and spreadsheets, then run automations on top of that data.",
+    q: "Can you set up an AI phone receptionist or WhatsApp AI chatbot?",
+    a: "Yes. Our AI voice agents answer calls, qualify leads and book appointments into your calendar, while our WhatsApp AI bots handle 24/7 customer replies, order tracking and sales follow-ups.",
   },
   {
-    q: "Do you fix broken bots, AI agents or automations?",
-    a: "Yes. If an existing n8n, Zapier, Make, bot or AI agent setup is broken, slow or giving bad replies, we diagnose the workflow, fix the bug and test it on your real data before handing it back.",
+    q: "Do you fix broken AI bots, agents or automations built by someone else?",
+    a: "Yes. If an existing AI bot, n8n workflow, Make scenario, Zapier zap or API integration is broken, slow or hallucinating, we diagnose the bug, fix it and test it on real production data.",
   },
   {
-    q: "Can you fix integration errors between my apps and CRM?",
-    a: "Yes. We troubleshoot failing API connections, sync errors and workflow bugs between your CRM, WhatsApp, forms and other apps, then keep them monitored so they stay fixed.",
+    q: "How long does a typical AI project or urgent fix take?",
+    a: "Urgent GHL, CRM, hosting or webhook fixes are usually diagnosed the same day and fixed within 24 to 72 hours. Full AI agents, AI websites, peptide stores and custom AI apps take two to four weeks.",
   },
   {
-    q: "Do you work with businesses in Australia, Saudi Arabia and the UAE?",
-    a: "Yes. Alongside the US, UK and Europe, we work with businesses in Australia, Saudi Arabia and the UAE, including Dubai. WhatsApp or email for the free audit.",
+    q: "Which countries do you serve?",
+    a: "We serve businesses remotely in English across the United States, United Kingdom, Europe, Australia, Saudi Arabia and the United Arab Emirates (including Dubai, Riyadh, London, Sydney and New York).",
+  },
+  {
+    q: "How much do your AI services and fixes cost?",
+    a: "You get a clear fixed quote after a free 20-minute audit call. No bloated retainers and no lock-in — your domains, code, servers and CRM data stay 100% yours.",
   },
   {
     q: "Is my business data safe?",
-    a: "Yes. Your accounts and passwords stay yours. Agents only see the data they need. Data services stay in your CRM.",
+    a: "Yes. Your accounts, API keys, cloud servers and credentials stay under your ownership. AI agents only access the exact scoped data required for their job.",
   },
 ];
 
-const business = {
+export const businessSchema = {
   "@type": "ProfessionalService",
   "@id": `${SITE_URL}/#business`,
   name: "AI Solution Hub (aisolhub)",
-  alternateName: "aisolhub",
-  url: SITE_URL + "/",
+  alternateName: ["aisolhub", "AI Solution Hub"],
+  url: `${SITE_URL}/`,
   image: OG_IMAGE,
   logo: {
     "@type": "ImageObject",
@@ -63,31 +83,44 @@ const business = {
     width: 512,
     height: 512,
   },
-  description:
-    "AI Solution Hub (aisolhub) builds and fixes AI agents, bots, n8n workflows, CRM sync and WhatsApp systems for businesses in the US, UK, Europe, Australia, Saudi Arabia and the UAE.",
+  description: HOME_DESC,
   telephone: "+923126413792",
   priceRange: "$$",
-  areaServed: [
-    { "@type": "Country", name: "United States" },
-    { "@type": "Country", name: "United Kingdom" },
-    { "@type": "AdministrativeArea", name: "European Union" },
-    { "@type": "Country", name: "Australia" },
-    { "@type": "Country", name: "Saudi Arabia" },
-    { "@type": "Country", name: "United Arab Emirates" },
-    { "@type": "City", name: "Dubai" },
-  ],
+  areaServed: AREA_SERVED,
   availableLanguage: ["English"],
+  knowsAbout: [
+    "AI services",
+    "AI software development",
+    "AI agents",
+    "AI bots",
+    "AI chatbots",
+    "AI automation",
+    "AI websites",
+    "AI web apps",
+    "AI tools",
+    "AI editors",
+    "CRM fixes",
+    "GoHighLevel (GHL) fixes",
+    "HubSpot and Zoho CRM troubleshooting",
+    "Hosting and server fixes",
+    "Cloudflare, DNS, SSL and VPS repair",
+    "Peptides website builder",
+    "Research peptide ecommerce development",
+    "n8n, Make and Zapier workflow automation",
+    "WhatsApp AI bots",
+    "AI voice agents and phone receptionists",
+  ],
   serviceType: [
-    "Business automation",
-    "Data services",
-    "Lead generation automation",
-    "AI phone receptionist",
-    "Social media automation",
-    "AI customer support",
-    "CRM data sync",
-    "n8n automation",
-    "Automation and bot troubleshooting",
-    "Workflow and integration bug fixes",
+    "AI Services",
+    "AI Software Provider",
+    "AI Agents and Chatbots",
+    "AI Automation",
+    "AI Websites, AI Apps and AI Editors",
+    "CRM Fixes and GoHighLevel (GHL) Troubleshooting",
+    "Hosting and Server Fixes",
+    "Peptides Website Builder and Ecommerce Development",
+    "n8n, Make and Zapier Workflow Automation",
+    "WhatsApp AI Bot and Voice Receptionist",
   ],
   sameAs: ["https://www.linkedin.com/in/aisolhub", `${SITE_URL}/cv.pdf`],
   contactPoint: {
@@ -100,16 +133,17 @@ const business = {
   },
   hasOfferCatalog: {
     "@type": "OfferCatalog",
-    name: "Business automation services",
-    itemListElement: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Lead generation automation" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Social media automation" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI customer replies" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "AI phone receptionist" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "CRM and follow up automation" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "n8n and Make workflows" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Automation and bot bug fixes" } },
-    ],
+    name: "AI Solution Hub Services & Fixes",
+    itemListElement: SOLUTIONS.map((sol) => ({
+      "@type": "Offer",
+      url: `${SITE_URL}${sol.path}`,
+      itemOffered: {
+        "@type": "Service",
+        name: sol.shortTitle,
+        description: sol.description,
+        url: `${SITE_URL}${sol.path}`,
+      },
+    })),
   },
 };
 
@@ -123,20 +157,19 @@ export const homeJsonLd = {
       alternateName: "aisolhub",
       url: `${SITE_URL}/`,
       inLanguage: "en",
-      description: business.description,
+      description: HOME_DESC,
       publisher: { "@id": `${SITE_URL}/#business` },
     },
     {
       "@type": "WebPage",
       "@id": `${SITE_URL}/#webpage`,
       url: `${SITE_URL}/`,
-      name: "AI Solution Hub (aisolhub) builds AI agents, fixes automations",
+      name: HOME_TITLE,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#business` },
-      description:
-        "AI Solution Hub (aisolhub) builds and fixes AI agents, bots and automations across the US, UK, Europe, Australia, Saudi Arabia and UAE. Free 20-minute audit.",
+      description: HOME_DESC,
       inLanguage: "en",
-      dateModified: "2026-12-20",
+      dateModified: SEO_LAST_MODIFIED,
       primaryImageOfPage: {
         "@type": "ImageObject",
         url: OG_IMAGE,
@@ -150,7 +183,7 @@ export const homeJsonLd = {
       "@id": `${SITE_URL}/#breadcrumb`,
       itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` }],
     },
-    business,
+    businessSchema,
     {
       "@type": "FAQPage",
       "@id": `${SITE_URL}/#faq`,
@@ -170,13 +203,12 @@ export const workJsonLd = {
       "@type": "CollectionPage",
       "@id": `${SITE_URL}/work#webpage`,
       url: `${SITE_URL}/work`,
-      name: "Automations AI Solution Hub (aisolhub) built for clients",
-      description:
-        "Client automations and automation fixes we shipped: AI agents, n8n, CRM and WhatsApp for prmptree, PeptideX, Astor Legal, Terzo, SimplyFlow and more.",
+      name: WORK_TITLE,
+      description: WORK_DESC,
       isPartOf: { "@id": `${SITE_URL}/#website` },
       about: { "@id": `${SITE_URL}/#business` },
       inLanguage: "en",
-      dateModified: "2026-12-20",
+      dateModified: SEO_LAST_MODIFIED,
       breadcrumb: { "@id": `${SITE_URL}/work#breadcrumb` },
     },
     {
@@ -189,7 +221,7 @@ export const workJsonLd = {
     },
     {
       "@type": "ItemList",
-      name: "AI Solution Hub (aisolhub) automations",
+      name: "AI Solution Hub (aisolhub) client projects",
       numberOfItems: projectsData.length,
       itemListElement: projectsData.map((project, i) => ({
         "@type": "ListItem",
@@ -200,3 +232,63 @@ export const workJsonLd = {
     },
   ],
 };
+
+export function buildSolutionJsonLd(solution) {
+  const url = `${SITE_URL}${solution.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: solution.title,
+        description: solution.description,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${url}#service` },
+        inLanguage: "en",
+        dateModified: SEO_LAST_MODIFIED,
+        primaryImageOfPage: {
+          "@type": "ImageObject",
+          url: OG_IMAGE,
+          width: 1200,
+          height: 630,
+        },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: solution.shortTitle,
+        serviceType: solution.shortTitle,
+        description: solution.description,
+        url,
+        provider: { "@id": `${SITE_URL}/#business` },
+        areaServed: AREA_SERVED,
+        availableChannel: {
+          "@type": "ServiceChannel",
+          serviceUrl: "https://wa.me/923126413792",
+          availableLanguage: ["English"],
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: solution.shortTitle, item: url },
+        ],
+      },
+      businessSchema,
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: solution.faqs.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+}

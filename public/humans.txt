@@ -3,10 +3,13 @@ Studio: AI Solution Hub (aisolhub)
 Contact: https://wa.me/923126413792
 LinkedIn: https://www.linkedin.com/in/aisolhub
 CV: https://aisolhub.com/cv.pdf
-Location: US / UK / Europe / Australia / Saudi Arabia / UAE (Dubai)
+Regions: US / UK / Europe / Australia / Saudi Arabia / UAE (Dubai & Riyadh)
+
+/* SERVICES */
+Specialties: AI Services, AI Software, AI Agents, AI Bots, AI Chatbots, AI Websites, AI Apps, AI Editors, CRM & GoHighLevel (GHL) Fixes, Hosting & Server Fixes, Peptides Website Builder & Dev Expert
 
 /* SITE */
 Standards: HTML5, CSS, React
 Language: English
 Doctype: HTML5
-Last update: 2026-12-20
+Last update: 2026-12-22

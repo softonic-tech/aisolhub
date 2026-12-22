@@ -3,21 +3,63 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://aisolhub.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://aisolhub.com/og.webp</image:loc>
-      <image:title>aisolhub</image:title>
+      <image:title>AI Solution Hub (aisolhub) — AI Services, Agents, CRM &amp; Fixes</image:title>
     </image:image>
     <image:image>
       <image:loc>https://aisolhub.com/services-banner.jpg</image:loc>
-      <image:title>aisolhub services</image:title>
+      <image:title>aisolhub AI agents, chatbots, GoHighLevel and n8n services</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://aisolhub.com/services/ai-agents-bots-chatbots</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://aisolhub.com/services/ai-software-websites-apps</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://aisolhub.com/services/crm-ghl-fixes</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://aisolhub.com/services/hosting-server-fixes</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://aisolhub.com/services/peptides-website-builder</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://aisolhub.com/mockup/peptidexresearch.com.png</image:loc>
+      <image:title>PeptideX Research — peptides website &amp; automation</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aisolhub.com/mockup/pepsprimal.com.png</image:loc>
+      <image:title>Primal Peps — research peptides ecommerce automation</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aisolhub.com/mockup/tigerlabz.com.png</image:loc>
+      <image:title>Tigerlabz — peptide store &amp; AI support</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://aisolhub.com/work</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>

@@ -89,11 +89,11 @@ export default function WorkPage() {
               </ol>
             </nav>
             <div className="work-hero-kicker">Client work</div>
-            <h1>Automations we shipped. Not websites we designed.</h1>
+            <h1>AI systems, peptide stores, CRM fixes &amp; automations we shipped.</h1>
             <p>
-              Screenshots show the businesses we automated for. Behind each one: AI agents, n8n workflows, CRM sync, social posting and ops that run without a person in the loop.
+              Real client builds across AI agents, chatbots, n8n workflows, GoHighLevel and CRM fixes, research-peptide ecommerce automation, and backend ops that run without manual busywork.
             </p>
-            <div className="work-hero-meta">{projectsData.length} engagements · AI · n8n · CRM · social · US UK Europe AU Saudi UAE</div>
+            <div className="work-hero-meta">{projectsData.length} engagements · AI agents · chatbots · CRM &amp; GHL fixes · peptides · US UK EU AU Saudi UAE</div>
           </div>
           <FlowCanvas ticks={WORK_TICKS} />
         </header>

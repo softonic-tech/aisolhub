@@ -3,10 +3,20 @@
   "outputDirectory": "dist",
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/work", "destination": "/index.html" }
+    { "source": "/work", "destination": "/index.html" },
+    { "source": "/services/ai-agents-bots-chatbots", "destination": "/index.html" },
+    { "source": "/services/ai-software-websites-apps", "destination": "/index.html" },
+    { "source": "/services/crm-ghl-fixes", "destination": "/index.html" },
+    { "source": "/services/hosting-server-fixes", "destination": "/index.html" },
+    { "source": "/services/peptides-website-builder", "destination": "/index.html" }
   ],
   "redirects": [
     { "source": "/work/", "destination": "/work", "permanent": true },
+    { "source": "/services/ai-agents-bots-chatbots/", "destination": "/services/ai-agents-bots-chatbots", "permanent": true },
+    { "source": "/services/ai-software-websites-apps/", "destination": "/services/ai-software-websites-apps", "permanent": true },
+    { "source": "/services/crm-ghl-fixes/", "destination": "/services/crm-ghl-fixes", "permanent": true },
+    { "source": "/services/hosting-server-fixes/", "destination": "/services/hosting-server-fixes", "permanent": true },
+    { "source": "/services/peptides-website-builder/", "destination": "/services/peptides-website-builder", "permanent": true },
     { "source": "/softonic-site-standalone.html", "destination": "/", "permanent": true },
     { "source": "/portfolio", "destination": "/work", "permanent": true },
     { "source": "/portfolio/", "destination": "/work", "permanent": true },
@@ -41,6 +51,12 @@
     },
     {
       "source": "/work",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" }
+      ]
+    },
+    {
+      "source": "/services/:slug",
       "headers": [
         { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" }
       ]

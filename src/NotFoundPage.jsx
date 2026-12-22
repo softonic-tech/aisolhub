@@ -37,14 +37,26 @@ export default function NotFoundPage() {
             <li>
               <Link to="/work">
                 <strong>Work</strong>
-                <span>{projectsData.length} builds. Not websites.</span>
+                <span>{projectsData.length} client builds &amp; fixes.</span>
               </Link>
             </li>
             <li>
-              <a href="/#services">
-                <strong>Services</strong>
-                <span>n8n, CRM, WhatsApp, voice.</span>
-              </a>
+              <Link to="/services/ai-agents-bots-chatbots">
+                <strong>AI Agents &amp; Chatbots</strong>
+                <span>AI services, bots, voice &amp; n8n.</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/services/crm-ghl-fixes">
+                <strong>CRM &amp; GHL Fixes</strong>
+                <span>GoHighLevel, HubSpot, Zoho &amp; API repair.</span>
+              </Link>
+            </li>
+            <li>
+              <Link to="/services/peptides-website-builder">
+                <strong>Peptides Dev Expert</strong>
+                <span>Peptide websites, COAs &amp; automation.</span>
+              </Link>
             </li>
           </ul>
         </main>

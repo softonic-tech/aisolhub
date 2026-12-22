@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { SOLUTIONS } from "./data/solutions";
 import { s } from "./styleInline";
 import { waLink, CV_URL } from "./site";
 
@@ -25,6 +26,7 @@ export function SiteNav({ variant = "home" }) {
       </a>
       <div data-m-nav="1" style={s("display: flex; gap: 28px; align-items: center; font-size: 15px;")}>
         <a className="hvr-1" href={link("#services")} style={s("color: #b6bac1;")}>Services</a>
+        <a className="hvr-1" href={link("#specialties")} style={s("color: #b6bac1;")}>Solutions</a>
         <a className="hvr-1" href={link("#process")} style={s("color: #b6bac1;")}>Process</a>
         <Link className="hvr-1" to="/work" style={s(home ? "color: #b6bac1;" : "color: #f5f6f7;")}>Work</Link>
         <a className="hvr-1" href={link("#faq")} style={s("color: #b6bac1;")}>FAQ</a>
@@ -68,6 +70,18 @@ export function SiteFooter() {
           </a>
           <a className="footer-wa hvr-7" href={waLink} target="_blank" rel="noopener noreferrer">WhatsApp →</a>
         </div>
+      </div>
+      <div className="site-foot-seo">
+        <nav className="site-foot-solutions" aria-label="AI and engineering services">
+          {SOLUTIONS.map((sol) => (
+            <Link key={sol.slug} to={sol.path}>
+              {sol.shortTitle}
+            </Link>
+          ))}
+        </nav>
+        <p className="site-foot-regions">
+          Serving United States · United Kingdom · Europe · Australia · Saudi Arabia · United Arab Emirates (Dubai &amp; Riyadh)
+        </p>
       </div>
     </footer>
   );

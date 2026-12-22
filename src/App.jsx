@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import HomePage from "./HomePage.jsx";
 import WorkPage from "./WorkPage.jsx";
+import SolutionPage from "./SolutionPage.jsx";
 import NotFoundPage from "./NotFoundPage.jsx";
 
 function ScrollManager() {
@@ -36,6 +37,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/work" element={<WorkPage />} />
+        <Route path="/services/:slug" element={<SolutionPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>

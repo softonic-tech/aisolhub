@@ -1,16 +1,35 @@
 # AI Solution Hub (aisolhub)
 
-> Automation studio. We ship, troubleshoot and fix AI agents, bots, n8n workflows, CRM sync and WhatsApp systems for businesses in the US, UK, Europe, Australia, Saudi Arabia and the UAE (including Dubai). We do not build websites.
+> AI software provider and automation engineering studio. We build and fix AI agents, AI bots, AI chatbots, AI websites, AI apps, custom AI tools & AI editors, GoHighLevel (GHL) & CRM systems, hosting/cloud servers, and research-peptide ecommerce websites for businesses across the United States, United Kingdom, Europe, Australia, Saudi Arabia, and the United Arab Emirates (Dubai & Riyadh).
 
-## Site
+## Core Pages
 - Home: https://aisolhub.com/
-- Work: https://aisolhub.com/work
+- Client Work (16 engagements): https://aisolhub.com/work
 - Sitemap: https://aisolhub.com/sitemap.xml
+
+## Dedicated Service Hubs
+- AI Agents, Bots & Chatbots: https://aisolhub.com/services/ai-agents-bots-chatbots
+- AI Software, Websites, Apps & Editors: https://aisolhub.com/services/ai-software-websites-apps
+- CRM & GoHighLevel (GHL) Fixes: https://aisolhub.com/services/crm-ghl-fixes
+- Hosting & Server Fixes: https://aisolhub.com/services/hosting-server-fixes
+- Peptides Website Builder & Dev Expert: https://aisolhub.com/services/peptides-website-builder
+
+## Target Countries & Hubs
+- United States (New York, Texas, California, Florida)
+- United Kingdom (London, Manchester, Birmingham)
+- Europe / EU (Germany, Netherlands, France, Spain, Ireland)
+- Australia (Sydney, Melbourne, Brisbane, Parramatta)
+- Saudi Arabia (Riyadh, Jeddah, Dammam)
+- United Arab Emirates (Dubai, Abu Dhabi, Sharjah)
 
 ## Contact
 - WhatsApp: https://wa.me/923126413792
 - LinkedIn: https://www.linkedin.com/in/aisolhub
 - CV: https://aisolhub.com/cv.pdf
 
-## What we do
-Lead generation, social posting, AI customer replies, AI phone receptionist, CRM follow-ups, daily admin automation, and n8n / Make / Zapier workflows trained on the client's own data. We also diagnose and fix broken bots, AI agents, automations and app/CRM integration bugs.
+## Capabilities
+- AI services, AI software development, custom AI tools, AI websites, AI web apps and custom AI editors
+- AI agents, AI bots, WhatsApp & website AI chatbots, AI voice agents / phone receptionists, n8n / Make / Zapier workflow automation
+- Urgent CRM fixes, GoHighLevel (GHL) troubleshooting, HubSpot / Zoho / Salesforce sync repair, API & webhook debugging
+- Hosting & server fixes: VPS, AWS, DigitalOcean, cPanel, Vercel, Cloudflare, DNS, SSL, SPF/DKIM/DMARC, migrations, speed & downtime recovery
+- Peptides website builder & peptides dev expert: high-speed research-peptide storefronts, COA batch verification portals, inventory alerts, cart recovery and AI customer support (PeptideX Research, Primal Peps, Tigerlabz)

@@ -5,8 +5,9 @@ import FlowCanvas from "./FlowCanvas";
 import WhatsAppAgentPreview from "./WhatsAppAgentPreview";
 import Seo from "./Seo";
 import { FAQS, homeJsonLd } from "./data/seo";
+import { SOLUTIONS, TARGET_REGIONS } from "./data/solutions";
 import { s } from "./styleInline";
-import { HOME_DESC, HOME_TITLE, SITE_URL, WHATSAPP_NUMBER } from "./site";
+import { HOME_DESC, HOME_KEYWORDS, HOME_TITLE, SITE_URL, WHATSAPP_NUMBER } from "./site";
 const WORDS = ["busywork.", "follow ups.", "spreadsheets.", "phone calls.", "lead hunting.", "data.", "emails."];
 
 export default function HomePage() {
@@ -162,7 +163,7 @@ export default function HomePage() {
 
   return (
 <div data-m-page="1" style={s("background: #f3f4f6; overflow: hidden;")}>
-<Seo title={HOME_TITLE} description={HOME_DESC} canonical={`${SITE_URL}/`} jsonLd={homeJsonLd} />
+<Seo title={HOME_TITLE} description={HOME_DESC} keywords={HOME_KEYWORDS} canonical={`${SITE_URL}/`} jsonLd={homeJsonLd} />
 
 {/* ======== NAV + DARK HERO ======== */}
 <div id="home" style={s("background: #08090b; position: relative;")}>
@@ -171,9 +172,9 @@ export default function HomePage() {
 
   <section id="main" data-m-hero="1" data-screen-label="Hero" style={s("position: relative; z-index: 4; max-width: 1200px; margin: 0 auto; padding: 72px 32px 96px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center;")}>
     <div data-m-htext="1" style={s("display: flex; flex-direction: column; gap: 26px;")}>
-      <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; letter-spacing: 0.12em; text-transform: uppercase;")}>Automation studio for busy business owners</div>
+      <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #7ea7d8; letter-spacing: 0.12em; text-transform: uppercase;")}>AI services, software &amp; automation studio</div>
       <h1 data-m-h1="1" style={s("margin: 0; font-size: 56px; line-height: 1.06; letter-spacing: -0.03em; color: #f5f6f7; font-weight: 700; text-wrap: balance; perspective: 600px;")}>Automate the {rotatingWordEl}<br /><span style={s("color: #7ea7d8;")}>Grow the business.</span></h1>
-      <p style={s("margin: 0; font-size: 19px; line-height: 1.6; color: #9ba1a9; max-width: 52ch;")}>You did not start a business to sit in messages, spreadsheets and leads. We build AI agents, n8n workflows, CRM sync and WhatsApp systems for teams in the US, UK, Europe, Australia, Saudi Arabia and the UAE.</p>
+      <p style={s("margin: 0; font-size: 19px; line-height: 1.6; color: #9ba1a9; max-width: 52ch;")}>We build AI agents, bots, chatbots, AI websites, custom AI apps and peptide storefronts — and handle urgent CRM, GoHighLevel (GHL) and hosting server fixes across the US, UK, Europe, Australia, Saudi Arabia and the UAE.</p>
       <div data-m-cta="1" style={s("display: flex; gap: 14px; align-items: center;")}>
         <a className="hvr-3" href={waLink} target="_blank" rel="noopener noreferrer" style={s("background: #2e5e9e; color: #ffffff; padding: 15px 28px; border-radius: 10px; font-weight: 700; font-size: 16px; box-shadow: 0 4px 14px rgba(46,94,158,.4);")}>Chat on WhatsApp →</a>
         <a className="hvr-4" href="#services" style={s("color: #dcdee2; padding: 15px 24px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); font-weight: 600; font-size: 16px;")}>Explore services</a>
@@ -199,8 +200,8 @@ export default function HomePage() {
 <section id="services" data-screen-label="Services" style={s("max-width: 1200px; margin: 0 auto; padding: 96px 32px 40px;")}>
   <div data-m-shead="1" style={s("display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px;")}>
     <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>What we do</div>
-    <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>What we automate</h2>
-    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; max-width: 60ch; line-height: 1.6;")}>Lead capture, CRM sync, AI receptionists, WhatsApp replies, n8n workflows, social posting and daily admin. Built for businesses in the US, UK, Europe, Australia, Saudi Arabia and the UAE.</p>
+    <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>AI services, automations &amp; rapid fixes</h2>
+    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; max-width: 64ch; line-height: 1.6;")}>AI agents, bots, chatbots, AI software, websites, apps and tools — plus GoHighLevel (GHL) fixes, CRM sync, hosting server fixes and research-peptide storefront development for teams in the US, UK, Europe, Australia, Saudi Arabia and the UAE.</p>
   </div>
   <div className="svc-stack">
   <figure className="svc-banner">
@@ -1141,6 +1142,39 @@ export default function HomePage() {
   </div>
 </section>
 
+{/* ======== SPECIALTIES & GLOBAL COVERAGE ======== */}
+<section id="specialties" className="spec-sec" data-screen-label="Specialties">
+  <div className="spec-head">
+    <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>Dedicated solutions</div>
+    <h2 data-m-h2="1" style={s("margin: 0; font-size: 40px; letter-spacing: -0.02em; font-weight: 700;")}>Specialized AI builds &amp; technical fixes</h2>
+    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; max-width: 64ch; line-height: 1.6;")}>Explore dedicated engineering hubs for AI software, chatbots, CRM &amp; GoHighLevel troubleshooting, hosting server repair and research-peptide web development.</p>
+  </div>
+  <div className="spec-grid">
+    {SOLUTIONS.map((sol) => (
+      <Link key={sol.slug} to={sol.path} className="spec-card">
+        <span className="spec-kicker">{sol.kicker}</span>
+        <h3>{sol.shortTitle}</h3>
+        <p>{sol.description}</p>
+        <span className="spec-link">Explore service →</span>
+      </Link>
+    ))}
+  </div>
+  <div className="spec-regions">
+    <div className="spec-regions-head">
+      <span>Global delivery</span>
+      <strong>Serving businesses across 6 core markets</strong>
+    </div>
+    <div className="spec-regions-grid">
+      {TARGET_REGIONS.map((region) => (
+        <div key={region.code} className="spec-region-item">
+          <strong>{region.name}</strong>
+          <span>{region.hubs}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
 {/* ======== ABOUT ======== */}
 <section id="about" data-m-grid="1" data-screen-label="About" style={s("max-width: 1200px; margin: 0 auto; padding: 0 32px 88px; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center;")}>
   <figure className="about-portrait">
@@ -1149,8 +1183,8 @@ export default function HomePage() {
   <div style={s("display: flex; flex-direction: column; gap: 16px;")}>
     <div style={s("font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: #2c4f7c; letter-spacing: 0.12em; text-transform: uppercase;")}>Who we are</div>
     <h2 data-m-h2="1" style={s("margin: 0; font-size: 36px; letter-spacing: -0.02em; font-weight: 700;")}>Builders first, consultants second</h2>
-    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; line-height: 1.7;")}>We are a small team of engineers who build automation systems for businesses that want results, not jargon. You will not get a fifty page strategy deck from us. You get working systems, proper training for your team and support that actually answers. Every project starts with a free audit and your accounts stay yours.</p>
-    <a className="hvr-6" href={waLink} target="_blank" style={s("align-self: flex-start; background: #101113; color: #ffffff; padding: 13px 24px; border-radius: 10px; font-weight: 600; font-size: 15px;")}>Start with a free audit</a>
+    <p style={s("margin: 0; font-size: 17px; color: #5a5f66; line-height: 1.7;")}>We are a hands-on AI software and automation engineering team serving founders and operators across the US, UK, Europe, Australia, Saudi Arabia and the UAE. Whether you need custom AI agents, AI websites and apps, urgent GoHighLevel/CRM or hosting server fixes, or a research-peptide ecommerce build, you get working systems and full code ownership — never a fifty-page slide deck.</p>
+    <a className="hvr-6" href={waLink} target="_blank" rel="noopener noreferrer" style={s("align-self: flex-start; background: #101113; color: #ffffff; padding: 13px 24px; border-radius: 10px; font-weight: 600; font-size: 15px;")}>Start with a free audit</a>
   </div>
 </section>
 

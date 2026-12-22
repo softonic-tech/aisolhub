@@ -3103,9 +3103,33 @@
     margin-right: 0;
     margin-left: 4px;
   }
-  .mobile-bottom-nav,
-  .mobile-wa-fab {
+  .mobile-bottom-nav {
     display: none;
+  }
+  .mobile-wa-fab {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    position: fixed !important;
+    right: 24px;
+    bottom: 24px;
+    z-index: 9999;
+    width: 56px;
+    height: 56px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: #25D366;
+    box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42), 0 4px 12px rgba(0, 0, 0, 0.38);
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    transform: translateZ(0);
+    transition: transform .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s ease;
+  }
+  .mobile-wa-fab:hover {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 14px 32px rgba(37, 211, 102, 0.5), 0 6px 14px rgba(0, 0, 0, 0.42);
+  }
+  .mobile-wa-fab:active {
+    transform: scale(0.94);
   }
   @media (max-width: 820px) {
     .lang-banner-inner {
@@ -3179,29 +3203,10 @@
       white-space: nowrap;
     }
     .mobile-wa-fab {
-      display: inline-flex !important;
-      align-items: center;
-      justify-content: center;
-      position: fixed !important;
       right: 16px;
       bottom: calc(74px + env(safe-area-inset-bottom, 0px));
-      z-index: 9999;
       width: 52px;
       height: 52px;
-      box-sizing: border-box;
-      border-radius: 999px;
-      background: #25D366;
-      box-shadow: 0 10px 26px rgba(37, 211, 102, 0.42), 0 4px 12px rgba(0, 0, 0, 0.38);
-      border: 1.5px solid rgba(255, 255, 255, 0.25);
-      transform: translateZ(0);
-      transition: transform .2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .2s ease;
-    }
-    .mobile-wa-fab:hover {
-      transform: translateY(-2px) scale(1.04);
-      box-shadow: 0 14px 32px rgba(37, 211, 102, 0.5), 0 6px 14px rgba(0, 0, 0, 0.42);
-    }
-    .mobile-wa-fab:active {
-      transform: scale(0.94);
     }
     .site-foot {
       padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px));
